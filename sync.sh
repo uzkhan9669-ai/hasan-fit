@@ -7,5 +7,6 @@ printf '<script src="https://telegram.org/js/telegram-web-app.js"></script>\n<sc
 sed -n '1,/<\/style>/p' $SRC | sed 's#</style>#body.app .wrap{display:block;padding:0;max-width:none}.app .intro{display:none}.app .phone{border:0;border-radius:0;padding:0;box-shadow:none;background:var(--bg)}.app .scr{border-radius:0;height:100vh;height:100dvh}.app .tg{padding-top:calc(14px + env(safe-area-inset-top,0px))}.app nav{padding-bottom:env(safe-area-inset-bottom,0px)}</style>#'
 printf '</head><body class="app">\n'
 sed -n '/<\/style>/,$p' $SRC | tail -n +2
+cat pay.js | sed '1s/^/<script>/;$s/$/<\/script>/'
 printf '<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){})</script></body></html>\n'
 } > www/index.html
