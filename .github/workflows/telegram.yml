@@ -21,6 +21,7 @@ jobs:
         uses: actions/deploy-pages@v4
   bot:
     needs: web
+    if: ${{ always() }}
     runs-on: ubuntu-latest
     env:
       TG: ${{ secrets.TELEGRAM_TOKEN }}
