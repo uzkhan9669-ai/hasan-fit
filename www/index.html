@@ -30,7 +30,7 @@ h1 span{color:var(--g);text-shadow:0 0 24px rgba(57,255,20,.55)}
 .lang button.on{background:var(--g);color:#000}
 .body{flex:1;overflow-y:auto;padding:16px}
 .body::-webkit-scrollbar{width:0}
-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:#070907}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:#070907}
 nav button{background:none;border:0;color:var(--mute);font:600 11px Manrope,sans-serif;padding:8px 2px 10px;cursor:pointer;display:grid;justify-items:center;gap:3px;min-height:54px}
 nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--g)}
@@ -88,6 +88,7 @@ button.card{cursor:pointer}button.card:hover{border-color:#2c4a24}
 .cr{font-size:12.5px;color:var(--mute);margin:18px 0 0;text-align:center}.intro .cr{text-align:inherit}
 .cr a{color:var(--g);text-decoration:none;font-weight:700}
 .fin{font:600 11.5px Manrope,sans-serif;color:var(--mute);margin:10px 0 6px;padding-top:8px;border-top:1px dashed var(--line)}
+.wk{display:grid;gap:8px;margin-bottom:16px}.wk button{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 16px;font:600 15px Manrope,sans-serif;min-height:50px;cursor:pointer}.wk button.on{border-color:var(--g);color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}.wk i{font-style:normal;font-weight:800}.go:disabled{opacity:.4}
 .pick{display:grid;gap:12px;text-align:center;padding-top:10vh}.pick .big{width:88px;height:88px;font-size:30px;margin:0 auto 6px}.pick h2{margin:0;font-size:24px}.pick p{color:var(--mute);margin:0 0 14px}
 .go.alt{background:none;color:var(--g);border:2px solid var(--g);box-shadow:none}
 .mu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}.mu b{font-size:14px}
@@ -183,28 +184,30 @@ const ABS={b:[["crunch","3×15"],["plank","3×40{s}"]],p:[["crunch","4×20"],["l
 const CARD=[[["run","30–40{m}"],["rope","3×3{m}"]],[["run","20–30{m}"],["rope","3×2{m}"]],[["run","15–20{m}"]]];
 const AB={plank:{b:"3×30{s}",p:"3×60{s}"},crunch:{b:"3×15",p:"4×20"},legraise:{b:"3×10",p:"3×15"}};
 const CD={run:["25–30{m}","15–20{m}","10{m}"],rope:["4×3{m}","3×2{m}","2×2{m}"]};
-const fin=i=>{const a=(S.sex==="f"?["plank","crunch","legraise"]:["crunch","legraise","plank"])[i],c=(S.sex==="f"?["rope","run","rope"]:["run","rope","run"])[i];return [[a,AB[a][S.lvl]],[c,CD[c][S.goal]]]};
+const fin=i=>{const a=(S.sex==="f"?["plank","crunch","legraise"]:["crunch","legraise","plank"])[i%3],c=(S.sex==="f"?["rope","run","rope"]:["run","rope","run"])[i%3];return [[a,AB[a][S.lvl]],[c,CD[c][S.goal]]]};
 const fmt=(s,t)=>s.replace('{s}',t.s).replace('{m}',t.mi);
 const tg=(k,t)=>CARDIO.includes(k)?t.cardio:ISO.includes(k)?t.iso:t.base;
 const ISO=["fly","curl","tri","legext","lat"];
-const PLAN={m:{b:[["ct",[["bench","4×8"],["push","3×15"],["dips","3×10"]]],["bb",[["pull","4×6"],["row","4×10"],["curl","3×12"]]],["ls",[["squat","4×8"],["lunge","3×12"],["ohp","3×10"]]]],
-p:[["ct",[["bench","4×8"],["fly","3×12"],["dips","3×12"],["tri","3×12"]]],["bb",[["pull","4×8"],["row","4×10"],["curl","3×12"]]],["ls",[["squat","4×8"],["legext","3×15"],["ohp","3×10"],["lat","4×15"]]]]},
-f:{b:[["lg",[["squat","4×12"],["bridge","4×15"],["lunge","3×12"]]],["up",[["row","3×12"],["push","3×10"],["ohp","3×12"]]],["gc",[["rdl","4×12"],["bridge","3×15"],["plank","3×40{s}"]]]],
-p:[["lg",[["squat","4×12"],["legext","3×15"],["bridge","4×15"]]],["up",[["row","3×12"],["lat","3×15"],["tri","3×12"]]],["gc",[["rdl","4×12"],["lunge","3×12"],["plank","3×60{s}"]]]]}};
+const DT={m:{b:{ct:[["bench","4×8"],["push","3×15"],["dips","3×10"]],bb:[["pull","4×6"],["row","4×10"],["curl","3×12"]],ls:[["squat","4×8"],["lunge","3×12"],["ohp","3×10"]],mfb:[["squat","3×8"],["bench","3×8"],["row","3×10"],["ohp","3×10"]],mup:[["bench","4×8"],["row","4×10"],["ohp","3×10"],["curl","3×12"]],mlo:[["squat","4×8"],["lunge","3×12"],["rdl","3×10"]],msa:[["ohp","4×10"],["curl","3×12"],["dips","3×10"]]},
+p:{ct:[["bench","4×8"],["fly","3×12"],["dips","3×12"],["tri","3×12"]],bb:[["pull","4×8"],["row","4×10"],["curl","3×12"]],ls:[["squat","4×8"],["legext","3×15"],["ohp","3×10"],["lat","4×15"]],mfb:[["squat","4×8"],["bench","4×8"],["pull","3×8"],["lat","3×15"]],mup:[["bench","4×8"],["pull","4×8"],["fly","3×12"],["lat","3×15"],["tri","3×12"]],mlo:[["squat","4×8"],["rdl","4×10"],["legext","3×15"],["lunge","3×12"]],msa:[["ohp","4×8"],["lat","4×15"],["curl","3×12"],["tri","3×12"]]}},
+f:{b:{lg:[["squat","4×12"],["bridge","4×15"],["lunge","3×12"]],up:[["row","3×12"],["push","3×10"],["ohp","3×12"]],gc:[["rdl","4×12"],["bridge","3×15"],["plank","3×40{s}"]],ffb:[["squat","3×12"],["row","3×12"],["bridge","3×15"],["push","3×10"]]},
+p:{lg:[["squat","4×12"],["legext","3×15"],["bridge","4×15"]],up:[["row","3×12"],["lat","3×15"],["tri","3×12"]],gc:[["rdl","4×12"],["lunge","3×12"],["plank","3×60{s}"]],ffb:[["squat","4×12"],["rdl","3×12"],["row","3×12"],["lat","3×15"]]}}};
+const SPLIT={m:[[],["mfb"],["mup","mlo"],["ct","bb","ls"],["ct","bb","mlo","msa"],["ct","bb","mlo","msa","mfb"],["ct","bb","ls","ct","bb","ls"]],f:[[],["ffb"],["lg","up"],["lg","up","gc"],["lg","up","gc","ffb"],["lg","up","gc","lg","up"],["lg","up","gc","lg","up","gc"]]};
+const plan=()=>SPLIT[S.sex][S.days.length].map(k=>[k,DT[S.sex][S.lvl][k]]);
 const MC=[[["#d9b77a","#ffd23f","#fff6c2"],["#c98b5a","#f7f3ea","#9ccc65"],["#f4f1ea","#f5e56b","#e8e2d0"],["#7a4a2a","#8d5a3b","#ff8a3d"]],
 [["#d9b77a","#ffd23f","#f5e56b"],["#f0d6b0","#f7f3ea","#4caf50"],["#f4f1ea","#9b6b3d","#c48a4a"],["#f2a07b","#7a4a2a","#e53935"]],
 [["#ffd23f","#7cb342","#6a1b9a"],["#8d3b2a","#e8d9a8","#43a047"],["#f4f1ea","#b5835a","#c9b6f0"],["#ff8a65","#e07a3a","#2e7d32"]]];
 
 const T={
 uz:{lead:"Telegram ichidagi mini-ilova: ma'lumotlaringizni kiriting — ovqatlanish, mashg'ulot, kalendar va sport qo'shimchalari bo'yicha shaxsiy reja oling.",
-feat:["Yigitlar va qizlar uchun","3 xil byudjet menyusi","Animatsiyali mashqlar","Yangi va tajribali uchun","Press va kardio","Kalendar","Qo'shimchalar dozasi"],
+feat:["Yigitlar va qizlar uchun","3 xil byudjet menyusi","Animatsiyali mashqlar","Yangi va tajribali uchun","Press va kardio","O‘z kunlaringni tanlaysan","Qo'shimchalar dozasi"],
 note:"Test namunasi. Rasmlar chizilgan, haqiqiy ilovada o'z foto va videolaringiz bo'ladi. Raqamlar taxminiy.",bot:"mini-ilova",title:"Ma'lumotlaringiz",w:"Vazn, kg",h:"Bo'y, sm",a:"Yosh",sex:"Jins",m:"Yigit",f:"Qiz",act:"Faollik",a1:"Kam",a2:"O'rtacha",a3:"Yuqori",goal:"Maqsad",g1:"Ozish",g2:"Forma",g3:"Massa",lvl:"Tajriba",lb:"Yangi boshlovchi",lp:"Tajribali",go:"Rejani olish",
 day:"Kunlik norma",kcal:"kkal",p:"Oqsil",fa:"Yog'",c:"Uglevod",bud:"Byudjet",buds:["Tejamkor","O'rtacha","Premium"],menu:"Bugungi menyu",back:"Ma'lumotlarni o'zgartirish",
 nav:["Ovqat","Mashq","Kalendar","Qo'shimcha","Farma"],
 menus:[[["Nonushta","Suli bo'tqasi, 3 ta tuxum"],["Tushlik","Tovuq soni, guruch, karam salat"],["Peshinlik","Kefir, banan"],["Kechki ovqat","Grechka, loviya, sabzi"]],
 [["Nonushta","Suli bo'tqasi, tuxum, banan, asal"],["Tushlik","Tovuq ko'kragi, guruch, sabzavot salat"],["Peshinlik","Tvorog, yong'oq"],["Kechki ovqat","Baliq, grechka, bodring-pomidor"]],
 [["Nonushta","Avokadoli omlet, butun donli non, rezavorlar"],["Tushlik","Mol go'shti steyk, kinoa, grilda sabzavot"],["Peshinlik","Grek yogurti, bodom, protein kokteyli"],["Kechki ovqat","Losos, batat, sparja"]]],
-prog:"Haftalik dastur",days:["Dushanba","Chorshanba","Juma"],dt:{ct:"Ko'krak + triceps",bb:"Orqa + biceps",ls:"Oyoq + yelka",lg:"Oyoq + dumba",up:"Yuqori tana",gc:"Dumba + press"},
+prog:"Haftalik dastur",days:["Dushanba","Seshanba","Chorshanba","Payshanba","Juma","Shanba","Yakshanba"],daysT:"Qaysi kunlari mashg‘ulot qilasiz?",daysH:"1 dan 6 kungacha tanlang. Dastur, ovqatlanish va qo‘shimchalar shunga qarab tuziladi.",next:"Davom etish",pw:n=>`Haftasiga ${n} ta mashg‘ulot`,dt:{mfb:"Butun tana",mup:"Yuqori tana",mlo:"Oyoqlar",msa:"Yelka + qo‘llar",ffb:"Butun tana",ct:"Ko'krak + triceps",bb:"Orqa + biceps",ls:"Oyoq + yelka",lg:"Oyoq + dumba",up:"Yuqori tana",gc:"Dumba + press"},
 hb:"Asos: ko'p bo'g'imli mashqlar — kuch va massa o'sadi.",hp:"Asos + izolyatsiya: mushaklarni alohida ishlash — relyef va forma.",base:"asos",iso:"izolyatsiya",s:" s",mi:" daq",fin:"Yakunida: press va kardio",musT:"Mashg'ulot uchun musiqa",musL:{cardio:"Kardio",heavy:"Og'ir kun",calm:"Cho'zilish va dam"},trk:"ta trek",musN:"Trekni bosing — YouTube Music'da ochiladi. Pastdagi tugmalar — butun to'plamlar.",cardio:"kardio",absT:"Press — har mashg'ulot oxirida",cardT:"Kardio",cf:["Ozish: kardio uzunroq — yog' yoqish uchun. Xohlasangiz, dam olish kunida yana 1 marta yurish yoki yugurish.","Forma: o'rtacha kardio — yurak va chidamlilik uchun.","Massa: qisqa kardio — ortiqcha kaloriya yoqmaslik uchun."],tipC:"Temp — gapira olasiz, lekin qiyinchilik bilan. 5 daqiqa yengil qizishdan boshlang.",
 bk:"← Orqaga",prim:"Asosiy ishlaydi",sec:"Yordam beradi",front:"Old",backS:"Orqa",tip:"Pastga sekin 2–3 soniya, yuqoriga kuchli. Pastga — nafas olish, yuqoriga — nafas chiqarish.",
 mn:{chest:"Ko'krak",delts:"Yelka",biceps:"Biceps",triceps:"Triceps",forearms:"Bilak",abs:"Press",quads:"Son oldi",glutes:"Dumba",hams:"Son orqasi",lats:"Orqa (keng)",traps:"Trapetsiya",lowback:"Bel",calves:"Boldir"},
@@ -222,14 +225,14 @@ phLead:"Anabolik steroidlar va shunga o'xshash preparatlar — jiddiy xavf.",
 phList:["Yurak va tomirlarga zarar, qon bosimi oshadi","Jigar va gormonlarga ta'sir, bepushtlik xavfi","Qizlarda — ovoz qo'pollashuvi, qaytmas o'zgarishlar","Ko'p mamlakatlarda retseptsiz taqiqlangan"],
 phEnd:"Har qanday preparat — faqat shifokor (endokrinolog) nazoratida va qon tahlillari bilan."},
 ru:{lead:"Мини-приложение внутри Telegram: введи свои данные — получи личный план питания, тренировок, календарь и гид по спортивным добавкам.",
-feat:["Для парней и девушек","3 бюджета меню","Анимация упражнений","Новичкам и опытным","Пресс и кардио","Календарь","Дозы добавок под тебя"],
+feat:["Для парней и девушек","3 бюджета меню","Анимация упражнений","Новичкам и опытным","Пресс и кардио","Свои дни тренировок","Дозы добавок под тебя"],
 note:"Тестовый образец. Картинки нарисованы, в настоящем приложении будут твои фото и видео. Цифры примерные.",bot:"мини-приложение",title:"Твои данные",w:"Вес, кг",h:"Рост, см",a:"Возраст",sex:"Пол",m:"Парень",f:"Девушка",act:"Активность",a1:"Низкая",a2:"Средняя",a3:"Высокая",goal:"Цель",g1:"Похудеть",g2:"Форма",g3:"Масса",lvl:"Опыт",lb:"Новичок",lp:"Опытный",go:"Получить план",
 day:"Норма на день",kcal:"ккал",p:"Белки",fa:"Жиры",c:"Углеводы",bud:"Бюджет",buds:["Эконом","Средний","Премиум"],menu:"Меню на сегодня",back:"Изменить данные",
 nav:["Питание","Трени","Календарь","Добавки","Фарма"],
 menus:[[["Завтрак","Овсянка, 3 яйца"],["Обед","Куриные бёдра, рис, капустный салат"],["Перекус","Кефир, банан"],["Ужин","Гречка, фасоль, морковь"]],
 [["Завтрак","Овсянка, яйца, банан, мёд"],["Обед","Куриная грудка, рис, овощной салат"],["Перекус","Творог, орехи"],["Ужин","Рыба, гречка, огурцы и помидоры"]],
 [["Завтрак","Омлет с авокадо, цельнозерновой хлеб, ягоды"],["Обед","Говяжий стейк, киноа, овощи гриль"],["Перекус","Греческий йогурт, миндаль, протеиновый коктейль"],["Ужин","Лосось, батат, спаржа"]]],
-prog:"Программа на неделю",days:["Понедельник","Среда","Пятница"],dt:{ct:"Грудь + трицепс",bb:"Спина + бицепс",ls:"Ноги + плечи",lg:"Ноги + ягодицы",up:"Верх тела",gc:"Ягодицы + пресс"},
+prog:"Программа на неделю",days:["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"],daysT:"В какие дни будешь тренироваться?",daysH:"Выбери от 1 до 6 дней. Под них соберём программу, питание и добавки.",next:"Далее",pw:n=>`${n} ${n===1?'тренировка':n<5?'тренировки':'тренировок'} в неделю`,dt:{mfb:"Всё тело",mup:"Верх тела",mlo:"Ноги",msa:"Плечи + руки",ffb:"Всё тело",ct:"Грудь + трицепс",bb:"Спина + бицепс",ls:"Ноги + плечи",lg:"Ноги + ягодицы",up:"Верх тела",gc:"Ягодицы + пресс"},
 hb:"База: многосуставные упражнения — растёт сила и масса.",hp:"База + изоляция: добиваем отдельные мышцы — рельеф и форма.",base:"база",iso:"изоляция",s:" с",mi:" мин",fin:"В конце: пресс и кардио",musT:"Музыка для тренировки",musL:{cardio:"Кардио",heavy:"Тяжёлый день",calm:"Растяжка и отдых"},trk:"треков",musN:"Нажми на трек — откроется в YouTube Music. Кнопки внизу — целые подборки.",cardio:"кардио",absT:"Пресс — в конце каждой тренировки",cardT:"Кардио",cf:["Похудение: кардио длиннее — чтобы сжигать жир. По желанию ещё раз ходьба или бег в день отдыха.","Форма: среднее кардио — для сердца и выносливости.","Масса: короткое кардио — чтобы не сжигать лишнее."],tipC:"Темп — когда можешь говорить, но с трудом. Начни с 5 минут лёгкой разминки.",
 bk:"← Назад",prim:"Основные мышцы",sec:"Помогают",front:"Спереди",backS:"Сзади",tip:"Вниз медленно 2–3 секунды, вверх мощно. Вниз — вдох, вверх — выдох.",
 mn:{chest:"Грудь",delts:"Плечи",biceps:"Бицепс",triceps:"Трицепс",forearms:"Предплечья",abs:"Пресс",quads:"Квадрицепс",glutes:"Ягодицы",hams:"Бицепс бедра",lats:"Широчайшие",traps:"Трапеция",lowback:"Поясница",calves:"Икры"},
@@ -251,16 +254,16 @@ const ICO=['<path d="M4 11h16M6 11a6 6 0 0 0 12 0M12 4v3"/>','<path d="M3 10v4M6
 
 /* ---------- state ---------- */
 const now=new Date();
-const S={lang:"uz",w:80,h:178,a:30,sex:"m",act:2,goal:1,lvl:"b",bud:1,view:"lang",tab:0,ex:null,done:{}};
-try{S.done=JSON.parse(localStorage.getItem('hf-done')||'{}');const l=localStorage.getItem('hf-lang');if(l){S.lang=l;S.view="form"}const pr=JSON.parse(localStorage.getItem('hf-prof')||'null');if(l&&pr){Object.assign(S,pr);S.view="result";S.tab=1}}catch(e){}
+const S={lang:"uz",w:80,h:178,a:30,sex:"m",act:2,goal:1,lvl:"b",bud:1,days:[0,2,4],view:"lang",tab:0,ex:null,done:{}};
+try{S.done=JSON.parse(localStorage.getItem('hf-done')||'{}');const l=localStorage.getItem('hf-lang');if(l){S.lang=l;S.view="days"}const pr=JSON.parse(localStorage.getItem('hf-prof')||'null');if(l&&pr){Object.assign(S,pr);if(!Array.isArray(S.days)||!S.days.length)S.days=[0,2,4];S.view="result";S.tab=1}}catch(e){}
 const save=()=>{try{localStorage.setItem('hf-done',JSON.stringify(S.done))}catch(e){}};
 const app=document.getElementById('app'),nav=document.getElementById('nav');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let raf=0;
 const calc=()=>{
   const bmr=10*S.w+6.25*S.h-5*S.a+(S.sex==="m"?5:-161);
-  const k=Math.round(bmr*[1.2,1.375,1.55,1.725][S.act]*[0.85,1,1.12][S.goal]/10)*10;
-  const p=Math.round(S.w*(S.sex==="m"?[2,1.6,1.8]:[1.8,1.5,1.6])[S.goal]),fa=Math.round(k*0.27/9),c=Math.max(0,Math.round((k-p*4-fa*9)/4));
+  const k=Math.round(bmr*[1.2,1.375,1.55,1.725][S.days.length<=2?1:S.days.length<=4?2:3]*[0.85,1,1.12][S.goal]/10)*10;
+  const p=Math.round(S.w*((S.sex==="m"?[2,1.6,1.8]:[1.8,1.5,1.6])[S.goal]+(S.days.length>=4?0.2:0))),fa=Math.round(k*0.27/9),c=Math.max(0,Math.round((k-p*4-fa*9)/4));
   return{k,p,fa,c};
 };
 const plate=cs=>{const a=[[38,42,15],[62,40,13],[50,63,14]];
@@ -274,7 +277,7 @@ const cr=()=>`© 2026 Hasan Fit · Instagram <a href="https://www.instagram.com/
 
 const views=[
  t=>{const r=calc(),tot=r.p*4+r.fa*9+r.c*4||1,sh=[0.25,0.35,0.15,0.25];
-  return `<div class="kcal"><small>${t.day}</small><strong>${r.k}</strong><small>${t.kcal}</small></div>
+  return `<div class="kcal"><small>${t.day} · ${t.pw(S.days.length)}</small><strong>${r.k}</strong><small>${t.kcal}</small></div>
   <div class="mac">${[[t.p,r.p,r.p*4],[t.fa,r.fa,r.fa*9],[t.c,r.c,r.c*4]].map(m=>`<div><b>${m[1]}${t.g}</b><span>${m[0]}</span><div class="bar"><i style="width:${Math.round(m[2]/tot*100)}%"></i></div></div>`).join('')}</div>
   <label>${t.bud}</label>${seg('bud',t.buds.map((b,i)=>[i,b]),'three')}
   <h3>${t.menu} · ${t.buds[S.bud]}</h3>${t.menus[S.bud].map((m,i)=>`<div class="card">${plate(MC[S.bud][i])}<div class="tx"><b>${m[0]}</b><p>${m[1]}</p><span class="pill">${Math.round(r.k*sh[i]/10)*10} ${t.kcal}</span></div></div>`).join('')}`},
@@ -288,7 +291,7 @@ const views=[
    <p class="mus"><b>${e[2].map(g=>t.mn[g]).join(', ')}</b>${e[3].length?' · '+e[3].map(g=>t.mn[g]).join(', '):''}</p></div>
    <p class="small">${CARDIO.includes(k)?t.tipC:t.tip}</p>`}
   const cd=([k,s])=>`<button class="card" data-ex="${k}|${s}">${fig(k)}<div class="tx"><b>${nm(k)}</b><span class="pill">${fmt(s,t)}</span><span class="tag">${tg(k,t)}</span></div><span class="arrow">›</span></button>`;
-  return `<h2>${t.prog}</h2><div class="hint">${S.lvl==="b"?t.hb:t.hp}</div><button class="back" id="back" style="margin:8px 0 4px">${t.back}</button>${PLAN[S.sex][S.lvl].map((d,i)=>`<div class="day">${t.days[i]} · ${t.dt[d[0]]}</div>${d[1].map(cd).join('')}<div class="fin">${t.fin}</div>${fin(i).map(cd).join('')}`).join('')}
+  return `<h2>${t.prog}</h2><div class="hint">${t.pw(S.days.length)}: ${S.days.map(d=>t.wd[d]).join(', ')}. ${S.lvl==="b"?t.hb:t.hp}</div><button class="back" id="back" style="margin:8px 0 4px">${t.back}</button>${plan().map((d,i)=>`<div class="day">${t.days[S.days[i]]} · ${t.dt[d[0]]}</div>${d[1].map(cd).join('')}<div class="fin">${t.fin}</div>${fin(i).map(cd).join('')}`).join('')}
   <div class="hint" style="margin-top:12px">${t.cf[S.goal]}</div>
   <h3>${t.musT}</h3>${MUS.map(([k,q],i)=>`<details class="mu" ${i===0?'open':''}><summary><b>${t.musL[k]}</b><span>${TR[k].length} ${t.trk}</span></summary><ol>${TR[k].map(s=>`<li><a href="https://music.youtube.com/search?q=${encodeURIComponent(s)}" target="_blank" rel="noopener">${s}</a></li>`).join('')}</ol><div>${svc(q).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div></details>`).join('')}<p class="small">${t.musN}</p>`},
  t=>{const y=now.getFullYear(),mo=now.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate();
@@ -301,13 +304,13 @@ const views=[
  t=>{const r=calc(),fem=S.sex==="f";
   const food=Math.round(r.p*0.75/5)*5,scoops=Math.max(1,Math.min(2,Math.round((r.p-food)/24)));
   const cr=S.w<60?3:S.w<85?4:5, om=(fem||S.w<70)?1:2, caf=Math.min(400,Math.round(S.w*3/10)*10), wat=(S.w*0.033).toFixed(1).replace('.',',');
-  return `<h2>${t.supT}</h2><div class="hint">${t.supFor}: ${S.w} ${S.lang==="ru"?"кг":"kg"} · ${fem?t.f:t.m}</div><br>
+  return `<h2>${t.supT}</h2><div class="hint">${t.supFor}: ${S.w} ${S.lang==="ru"?"кг":"kg"} · ${fem?t.f:t.m} · ${t.pw(S.days.length)}</div><br>
   <div class="water"><strong>${wat} ${t.l}</strong><div><b>${t.waterL}</b><p>${t.waterP}</p></div></div>
   <div class="sup"><b>${t.supP}</b><div class="dose">${t.supPd(scoops,scoops*30)}</div><p>${t.supPt(r.p,food)}</p></div>
   <div class="sup"><b>${t.supC}</b><div class="dose">${cr} ${t.g} / ${S.lang==="ru"?"день":"kun"}</div><p>${t.supCt}</p></div>
   <div class="sup"><b>${t.supO}</b><div class="dose">${om} ${t.g} EPA+DHA / ${S.lang==="ru"?"день":"kun"}</div><p>${t.supOt}</p></div>
   <div class="sup"><b>${t.supD}</b><div class="dose">${t.supDd}</div><p>${t.supDt}</p></div>
-  <div class="sup"><b>${t.supK}</b><div class="dose">${S.lang==="ru"?"до":"ko'pi bilan"} ${caf} ${t.mg}</div><p>${t.supKt}${fem?t.supKf:''}</p></div>
+  <div class="sup"><b>${t.supK}</b><div class="dose">${S.lang==="ru"?"до":"ko'pi bilan"} ${caf} ${t.mg}</div><p>${t.supKt} (${S.days.map(d=>t.wd[d]).join(', ')})${fem?t.supKf:''}</p></div>
   <p class="small">${t.supNote}</p>`},
  t=>`<div class="disc">${t.disc}</div><div class="warn"><h2>${t.phT}</h2><p><b>${t.phLead}</b></p><ul>${t.phList.map(x=>`<li>${x}</li>`).join('')}</ul><p>${t.phEnd}</p></div>`
 ];
@@ -326,6 +329,7 @@ function render(){
   document.getElementById('l-uz').className=S.lang==="uz"?"on":"";
   document.getElementById('l-ru').className=S.lang==="ru"?"on":"";
   if(S.view==="lang"){nav.hidden=true;app.innerHTML=`<div class="fade pick"><div class="ava big">HF</div><h2>Hasan Fit</h2><p>Tilni tanlang · Выберите язык</p><button class="go" id="pick-uz">O‘zbekcha</button><button class="go alt" id="pick-ru">Русский</button></div>`;return}
+  if(S.view==="days"){nav.hidden=true;app.innerHTML=`<div class="fade"><h2>${t.daysT}</h2><p class="small" style="margin:0 0 14px">${t.daysH}</p><div class="wk">${t.days.map((d,i)=>`<button data-wd="${i}" class="${S.days.includes(i)?'on':''}">${d}<i>${S.days.includes(i)?'✓':''}</i></button>`).join('')}</div><button class="go" id="daysok" ${S.days.length?'':'disabled'}>${t.next}${S.days.length?' · '+t.pw(S.days.length):''}</button><p class="cr">${cr()}</p></div>`;return}
   if(S.view==="form"){
     nav.hidden=true;
     app.innerHTML=`<div class="fade"><h2>${t.title}</h2>
@@ -334,12 +338,11 @@ function render(){
     <div><label for="h">${t.h}</label><input id="h" type="number" inputmode="numeric" value="${S.h}"></div>
     <div><label for="a">${t.a}</label><input id="a" type="number" inputmode="numeric" value="${S.a}"></div></div>
     <label>${t.lvl}</label>${seg('lvl',[["b",t.lb],["p",t.lp]],'two')}
-    <label>${t.act}</label>${seg('act',[[0,t.a1],[2,t.a2],[3,t.a3]],'three')}
     <label>${t.goal}</label>${seg('goal',[[0,t.g1],[1,t.g2],[2,t.g3]],'three')}
     <button class="go" id="go">${t.go}</button><p class="cr">${cr()}</p></div>`;
   }else{
     nav.hidden=false;
-    nav.innerHTML=[1,2,0,3,4].map(i=>`<button data-tab="${i}" class="${S.tab===i?'on':''}"><svg viewBox="0 0 24 24">${ICO[i]}</svg>${t.nav[i]}</button>`).join('');
+    nav.innerHTML=[1,0,3,4].map(i=>`<button data-tab="${i}" class="${S.tab===i?'on':''}"><svg viewBox="0 0 24 24">${ICO[i]}</svg>${t.nav[i]}</button>`).join('');
     app.innerHTML=`<div class="fade">${views[S.tab](t)}<p class="cr">${cr()}</p></div>`;
     if(S.tab===1&&S.ex)animate(S.ex[0]);
   }
@@ -347,12 +350,14 @@ function render(){
 app.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.k){const v=b.dataset.v;S[b.dataset.k]=isNaN(v)?v:+v;render();return}
-  if(b.id==="pick-uz"||b.id==="pick-ru"){S.lang=b.id.slice(5);try{localStorage.setItem('hf-lang',S.lang)}catch(e){}S.view="form";render();return}
+  if(b.id==="pick-uz"||b.id==="pick-ru"){S.lang=b.id.slice(5);try{localStorage.setItem('hf-lang',S.lang)}catch(e){}S.view="days";render();return}
+  if(b.dataset.wd){const i=+b.dataset.wd;if(S.days.includes(i))S.days=S.days.filter(x=>x!==i);else if(S.days.length<6)S.days=[...S.days,i].sort();render();return}
+  if(b.id==="daysok"){if(S.days.length){S.view="form";render();app.scrollTop=0}return}
   if(b.dataset.ex){S.ex=b.dataset.ex.split('|');render();app.scrollTop=0;return}
   if(b.id==="exback"){S.ex=null;render();return}
   if(b.dataset.day){const k=b.dataset.day;if(S.done[k])delete S.done[k];else S.done[k]=1;save();render();return}
-  if(b.id==="go"){for(const k of["w","h","a"]){const n=+document.getElementById(k).value;if(n>0)S[k]=n}S.view="result";S.tab=1;S.ex=null;try{localStorage.setItem('hf-prof',JSON.stringify({w:S.w,h:S.h,a:S.a,sex:S.sex,act:S.act,goal:S.goal,lvl:S.lvl,bud:S.bud}))}catch(e){}render();app.scrollTop=0}
-  if(b.id==="back"){S.view="form";render();app.scrollTop=0}
+  if(b.id==="go"){for(const k of["w","h","a"]){const n=+document.getElementById(k).value;if(n>0)S[k]=n}S.view="result";S.tab=1;S.ex=null;try{localStorage.setItem('hf-prof',JSON.stringify({w:S.w,h:S.h,a:S.a,sex:S.sex,act:S.act,goal:S.goal,lvl:S.lvl,bud:S.bud,days:S.days}))}catch(e){}render();app.scrollTop=0}
+  if(b.id==="back"){S.view="days";render();app.scrollTop=0}
 });
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tab=+b.dataset.tab;S.ex=null;render();app.scrollTop=0});
 app.addEventListener('input',e=>{const n=+e.target.value;if(["w","h","a"].includes(e.target.id)&&n>0)S[e.target.id]=n});
