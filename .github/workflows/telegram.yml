@@ -26,6 +26,13 @@ jobs:
       TG: ${{ secrets.TELEGRAM_TOKEN }}
       URL: https://uzkhan9669-ai.github.io/hasan-fit/
     steps:
+      - uses: actions/checkout@v4
+      - name: Set bot photo
+        if: env.TG != '' && hashFiles('avatar.jpg') != ''
+        run: |
+          curl -s "https://api.telegram.org/bot$TG/setMyProfilePhoto" \
+            -F 'photo={"type":"static","photo":"attach://pic"}' -F pic=@avatar.jpg | sed 's/^/Telegram: /'
+          echo
       - name: Configure Telegram bot
         if: env.TG != ''
         run: |
