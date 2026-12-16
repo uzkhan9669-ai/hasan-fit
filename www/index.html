@@ -1,4 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050605">
+<script src="https://telegram.org/js/telegram-web-app.js" async onload="try{var w=Telegram.WebApp;w.ready();w.expand();w.setHeaderColor&&w.setHeaderColor(\x27#050605\x27);w.setBackgroundColor&&w.setBackgroundColor(\x27#050605\x27)}catch(e){}"></script>
 <title>Hasan Fit mini-app</title>
 <meta name="claude:search" content="Test sample of a Telegram-style fitness mini-app called Hasan Fit, in black with neon green. A person enters sex, weight, height, age, experience and goal, and gets daily calories and macros, three budget levels of menu, a workout program with animated exercise figures and a muscle map, base exercises for beginners and isolation for experienced, a training calendar, supplement doses worked out from their weight, and a pharmacology disclaimer. Switches between Uzbek and Russian.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -85,6 +86,8 @@ button.card{cursor:pointer}button.card:hover{border-color:#2c4a24}
 .small{font-size:12.5px;color:var(--mute);margin-top:10px}
 .cr{font-size:12.5px;color:var(--mute);margin:18px 0 0;text-align:center}.intro .cr{text-align:inherit}
 .cr a{color:var(--g);text-decoration:none;font-weight:700}
+.pick{display:grid;gap:12px;text-align:center;padding-top:10vh}.pick .big{width:88px;height:88px;font-size:30px;margin:0 auto 6px}.pick h2{margin:0;font-size:24px}.pick p{color:var(--mute);margin:0 0 14px}
+.go.alt{background:none;color:var(--g);border:2px solid var(--g);box-shadow:none}
 .mu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}.mu b{font-size:14px}
 .mu div{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .mu summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px}.mu summary::-webkit-details-marker{display:none}.mu summary span{color:var(--mute);font-size:12.5px}
@@ -243,8 +246,8 @@ const ICO=['<path d="M4 11h16M6 11a6 6 0 0 0 12 0M12 4v3"/>','<path d="M3 10v4M6
 
 /* ---------- state ---------- */
 const now=new Date();
-const S={lang:"uz",w:80,h:178,a:30,sex:"m",act:2,goal:1,lvl:"b",bud:1,view:"form",tab:0,ex:null,done:{}};
-try{S.done=JSON.parse(localStorage.getItem('hf-done')||'{}')}catch(e){}
+const S={lang:"uz",w:80,h:178,a:30,sex:"m",act:2,goal:1,lvl:"b",bud:1,view:"lang",tab:0,ex:null,done:{}};
+try{S.done=JSON.parse(localStorage.getItem('hf-done')||'{}');const l=localStorage.getItem('hf-lang');if(l){S.lang=l;S.view="form"}}catch(e){}
 const save=()=>{try{localStorage.setItem('hf-done',JSON.stringify(S.done))}catch(e){}};
 const app=document.getElementById('app'),nav=document.getElementById('nav');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -319,6 +322,7 @@ function render(){
   document.getElementById('bot').textContent=t.bot;
   document.getElementById('l-uz').className=S.lang==="uz"?"on":"";
   document.getElementById('l-ru').className=S.lang==="ru"?"on":"";
+  if(S.view==="lang"){nav.hidden=true;app.innerHTML=`<div class="fade pick"><div class="ava big">HF</div><h2>Hasan Fit</h2><p>Tilni tanlang · Выберите язык</p><button class="go" id="pick-uz">O‘zbekcha</button><button class="go alt" id="pick-ru">Русский</button></div>`;return}
   if(S.view==="form"){
     nav.hidden=true;
     app.innerHTML=`<div class="fade"><h2>${t.title}</h2>
@@ -332,7 +336,7 @@ function render(){
     <button class="go" id="go">${t.go}</button><p class="cr">${cr()}</p></div>`;
   }else{
     nav.hidden=false;
-    nav.innerHTML=t.nav.map((n,i)=>`<button data-tab="${i}" class="${S.tab===i?'on':''}"><svg viewBox="0 0 24 24">${ICO[i]}</svg>${n}</button>`).join('');
+    nav.innerHTML=[1,2,0,3,4].map(i=>`<button data-tab="${i}" class="${S.tab===i?'on':''}"><svg viewBox="0 0 24 24">${ICO[i]}</svg>${t.nav[i]}</button>`).join('');
     app.innerHTML=`<div class="fade">${views[S.tab](t)}<p class="cr">${cr()}</p></div>`;
     if(S.tab===1&&S.ex)animate(S.ex[0]);
   }
@@ -340,10 +344,11 @@ function render(){
 app.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.k){const v=b.dataset.v;S[b.dataset.k]=isNaN(v)?v:+v;render();return}
+  if(b.id==="pick-uz"||b.id==="pick-ru"){S.lang=b.id.slice(5);try{localStorage.setItem('hf-lang',S.lang)}catch(e){}S.view="form";render();return}
   if(b.dataset.ex){S.ex=b.dataset.ex.split('|');render();app.scrollTop=0;return}
   if(b.id==="exback"){S.ex=null;render();return}
   if(b.dataset.day){const k=b.dataset.day;if(S.done[k])delete S.done[k];else S.done[k]=1;save();render();return}
-  if(b.id==="go"){for(const k of["w","h","a"]){const n=+document.getElementById(k).value;if(n>0)S[k]=n}S.view="result";S.tab=0;S.ex=null;render();app.scrollTop=0}
+  if(b.id==="go"){for(const k of["w","h","a"]){const n=+document.getElementById(k).value;if(n>0)S[k]=n}S.view="result";S.tab=1;S.ex=null;render();app.scrollTop=0}
   if(b.id==="back"){S.view="form";render();app.scrollTop=0}
 });
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tab=+b.dataset.tab;S.ex=null;render();app.scrollTop=0});
