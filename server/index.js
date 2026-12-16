@@ -8,6 +8,7 @@ const PRICE = +(process.env.PRICE_STARS || 500);
 const FREE_UNTIL = Date.parse(process.env.FREE_UNTIL || '2026-12-31T19:00:00Z'); // 1 Jan 2027 00:00 Tashkent
 const OWNERS = (process.env.OWNER_IDS || '').split(',').filter(Boolean).map(Number);
 const MONTH = 2592000;
+const HOOK = '/tg/' + crypto.createHash('sha256').update(T).digest('hex').slice(0, 24);
 
 const tg = (m, b) => fetch(API + m, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b || {}) }).then(r => r.json());
 
@@ -67,6 +68,11 @@ http.createServer((req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Headers', 'content-type');
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
+  if (req.url === HOOK && req.method === 'POST') {
+    let b = ''; req.on('data', c => { b += c; });
+    req.on('end', async () => { res.writeHead(200); res.end('ok'); try { await handle(JSON.parse(b)); } catch (e) { console.error(e); } });
+    return;
+  }
   if (req.url === '/access' && req.method === 'POST') {
     let b = ''; req.on('data', c => { b += c; if (b.length > 1e5) req.destroy(); });
     req.on('end', async () => {
@@ -83,14 +89,9 @@ const welcome = l => (l === 'uz'
   ? 'Assalomu alaykum! 💪 Hasan Fit — mashg‘ulot, ovqatlanish va qo‘shimchalar bo‘yicha shaxsiy reja.\n\nIlovani ochish uchun pastdagi tugmani bosing.\n\nInstagram: @khasan.fit'
   : 'Привет! 💪 Hasan Fit — личный план тренировок, питания и добавок.\n\nНажми кнопку ниже, чтобы открыть приложение.\n\nInstagram: @khasan.fit');
 
-let offset = 0;
-async function poll() {
-  try {
-    const r = await tg('getUpdates', { offset, timeout: 50, allowed_updates: ['message', 'pre_checkout_query'] });
-    for (const u of r.result || []) {
-      offset = u.update_id + 1;
+async function handle(u) {
       if (u.pre_checkout_query) await tg('answerPreCheckoutQuery', { pre_checkout_query_id: u.pre_checkout_query.id, ok: true });
-      const m = u.message; if (!m) continue;
+      const m = u.message; if (!m) return;
       const uz = (m.from && m.from.language_code) === 'uz';
       if (m.successful_payment) {
         cache.t = 0;
@@ -99,9 +100,17 @@ async function poll() {
         await tg('sendMessage', { chat_id: m.chat.id, text: welcome(uz ? 'uz' : 'ru'),
           reply_markup: { inline_keyboard: [[{ text: '💪 Hasan Fit', web_app: { url: APP } }]] } });
       }
-    }
+}
+
+let offset = 0;
+async function poll() {
+  try {
+    const r = await tg('getUpdates', { offset, timeout: 50, allowed_updates: ['message', 'pre_checkout_query'] });
+    for (const u of r.result || []) { offset = u.update_id + 1; await handle(u); }
   } catch (e) { console.error(e); await new Promise(r => setTimeout(r, 3000)); }
   setImmediate(poll);
 }
-tg('deleteWebhook', {}).finally(poll);
+const PUBLIC = process.env.RENDER_EXTERNAL_URL || process.env.PUBLIC_URL;
+if (PUBLIC) tg('setWebhook', { url: PUBLIC + HOOK, allowed_updates: ['message', 'pre_checkout_query'] }).then(r => console.log('webhook', r.ok));
+else tg('deleteWebhook', {}).finally(poll);
 console.log('Hasan Fit bot started');
