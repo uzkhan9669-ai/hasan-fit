@@ -41,11 +41,9 @@ jobs:
           curl -sf "$api/setChatMenuButton" -H 'Content-Type: application/json' \
             -d "{\"menu_button\":{\"type\":\"web_app\",\"text\":\"Hasan Fit\",\"web_app\":{\"url\":\"$URL\"}}}"
           curl -sf "$api/setMyShortDescription" -H 'Content-Type: application/json' \
-            -d '{"short_description":"Тренировки, питание и добавки под твои параметры. Instagram: @khasan.fit"}'
-          curl -sf "$api/setMyShortDescription" -H 'Content-Type: application/json' \
-            -d '{"short_description":"Mashg‘ulot, to‘g‘ri ovqatlanish va qo‘shimchalar. Instagram: @khasan.fit","language_code":"uz"}'
+            -d '{"short_description":"🇺🇿 Mashg‘ulot va ovqatlanish rejasi\n🇷🇺 Тренировки и питание под тебя\nInstagram: @khasan.fit"}'
+          curl -sf "$api/setMyShortDescription" -H 'Content-Type: application/json' -d '{"short_description":"","language_code":"uz"}'
           curl -sf "$api/setMyDescription" -H 'Content-Type: application/json' \
-            -d '{"description":"Hasan Fit — личный план тренировок и питания для парней и девушек. Нажми кнопку «Hasan Fit» внизу, чтобы открыть приложение."}'
-          curl -sf "$api/setMyDescription" -H 'Content-Type: application/json' \
-            -d '{"description":"Hasan Fit — yigitlar va qizlar uchun shaxsiy mashg‘ulot va ovqatlanish rejasi. Ilovani ochish uchun pastdagi «Hasan Fit» tugmasini bosing.","language_code":"uz"}'
+            -d '{"description":"🇺🇿 Hasan Fit — yigitlar va qizlar uchun shaxsiy mashg‘ulot va ovqatlanish rejasi, sport qo‘shimchalari va kalendar. Ilovani ochish uchun pastdagi «Hasan Fit» tugmasini bosing.\n\n🇷🇺 Hasan Fit — личный план тренировок и питания для парней и девушек, спортивные добавки и календарь. Нажми кнопку «Hasan Fit» внизу, чтобы открыть приложение.\n\nInstagram: @khasan.fit"}'
+          curl -sf "$api/setMyDescription" -H 'Content-Type: application/json' -d '{"description":"","language_code":"uz"}'
           echo "Bot configured"
