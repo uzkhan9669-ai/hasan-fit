@@ -87,6 +87,7 @@ button.card{cursor:pointer}button.card:hover{border-color:#2c4a24}
 .small{font-size:12.5px;color:var(--mute);margin-top:10px}
 .cr{font-size:12.5px;color:var(--mute);margin:18px 0 0;text-align:center}.intro .cr{text-align:inherit}
 .cr a{color:var(--g);text-decoration:none;font-weight:700}
+.fin{font:600 11.5px Manrope,sans-serif;color:var(--mute);margin:10px 0 6px;padding-top:8px;border-top:1px dashed var(--line)}
 .pick{display:grid;gap:12px;text-align:center;padding-top:10vh}.pick .big{width:88px;height:88px;font-size:30px;margin:0 auto 6px}.pick h2{margin:0;font-size:24px}.pick p{color:var(--mute);margin:0 0 14px}
 .go.alt{background:none;color:var(--g);border:2px solid var(--g);box-shadow:none}
 .mu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}.mu b{font-size:14px}
@@ -180,6 +181,9 @@ const EX={bench:["Жим лёжа","Yotib shtanga jimi",["chest"],["triceps","de
 const CARDIO=["run","rope"];
 const ABS={b:[["crunch","3×15"],["plank","3×40{s}"]],p:[["crunch","4×20"],["legraise","3×15"],["plank","3×60{s}"]]};
 const CARD=[[["run","30–40{m}"],["rope","3×3{m}"]],[["run","20–30{m}"],["rope","3×2{m}"]],[["run","15–20{m}"]]];
+const AB={plank:{b:"3×30{s}",p:"3×60{s}"},crunch:{b:"3×15",p:"4×20"},legraise:{b:"3×10",p:"3×15"}};
+const CD={run:["25–30{m}","15–20{m}","10{m}"],rope:["4×3{m}","3×2{m}","2×2{m}"]};
+const fin=i=>{const a=(S.sex==="f"?["plank","crunch","legraise"]:["crunch","legraise","plank"])[i],c=(S.sex==="f"?["rope","run","rope"]:["run","rope","run"])[i];return [[a,AB[a][S.lvl]],[c,CD[c][S.goal]]]};
 const fmt=(s,t)=>s.replace('{s}',t.s).replace('{m}',t.mi);
 const tg=(k,t)=>CARDIO.includes(k)?t.cardio:ISO.includes(k)?t.iso:t.base;
 const ISO=["fly","curl","tri","legext","lat"];
@@ -201,7 +205,7 @@ menus:[[["Nonushta","Suli bo'tqasi, 3 ta tuxum"],["Tushlik","Tovuq soni, guruch,
 [["Nonushta","Suli bo'tqasi, tuxum, banan, asal"],["Tushlik","Tovuq ko'kragi, guruch, sabzavot salat"],["Peshinlik","Tvorog, yong'oq"],["Kechki ovqat","Baliq, grechka, bodring-pomidor"]],
 [["Nonushta","Avokadoli omlet, butun donli non, rezavorlar"],["Tushlik","Mol go'shti steyk, kinoa, grilda sabzavot"],["Peshinlik","Grek yogurti, bodom, protein kokteyli"],["Kechki ovqat","Losos, batat, sparja"]]],
 prog:"Haftalik dastur",days:["Dushanba","Chorshanba","Juma"],dt:{ct:"Ko'krak + triceps",bb:"Orqa + biceps",ls:"Oyoq + yelka",lg:"Oyoq + dumba",up:"Yuqori tana",gc:"Dumba + press"},
-hb:"Asos: ko'p bo'g'imli mashqlar — kuch va massa o'sadi.",hp:"Asos + izolyatsiya: mushaklarni alohida ishlash — relyef va forma.",base:"asos",iso:"izolyatsiya",s:" s",mi:" daq",musT:"Mashg'ulot uchun musiqa",musL:{cardio:"Kardio",heavy:"Og'ir kun",calm:"Cho'zilish va dam"},trk:"ta trek",musN:"Trekni bosing — YouTube Music'da ochiladi. Pastdagi tugmalar — butun to'plamlar.",cardio:"kardio",absT:"Press — har mashg'ulot oxirida",cardT:"Kardio",cf:["Ozish: haftasiga 4 marta — kuch mashg'ulotidan keyin yoki alohida kunda.","Forma: haftasiga 2–3 marta.","Massa: haftasiga 2 marta, qisqa — ortiqcha kaloriya yoqmaslik uchun."],tipC:"Temp — gapira olasiz, lekin qiyinchilik bilan. 5 daqiqa yengil qizishdan boshlang.",
+hb:"Asos: ko'p bo'g'imli mashqlar — kuch va massa o'sadi.",hp:"Asos + izolyatsiya: mushaklarni alohida ishlash — relyef va forma.",base:"asos",iso:"izolyatsiya",s:" s",mi:" daq",fin:"Yakunida: press va kardio",musT:"Mashg'ulot uchun musiqa",musL:{cardio:"Kardio",heavy:"Og'ir kun",calm:"Cho'zilish va dam"},trk:"ta trek",musN:"Trekni bosing — YouTube Music'da ochiladi. Pastdagi tugmalar — butun to'plamlar.",cardio:"kardio",absT:"Press — har mashg'ulot oxirida",cardT:"Kardio",cf:["Ozish: kardio uzunroq — yog' yoqish uchun. Xohlasangiz, dam olish kunida yana 1 marta yurish yoki yugurish.","Forma: o'rtacha kardio — yurak va chidamlilik uchun.","Massa: qisqa kardio — ortiqcha kaloriya yoqmaslik uchun."],tipC:"Temp — gapira olasiz, lekin qiyinchilik bilan. 5 daqiqa yengil qizishdan boshlang.",
 bk:"← Orqaga",prim:"Asosiy ishlaydi",sec:"Yordam beradi",front:"Old",backS:"Orqa",tip:"Pastga sekin 2–3 soniya, yuqoriga kuchli. Pastga — nafas olish, yuqoriga — nafas chiqarish.",
 mn:{chest:"Ko'krak",delts:"Yelka",biceps:"Biceps",triceps:"Triceps",forearms:"Bilak",abs:"Press",quads:"Son oldi",glutes:"Dumba",hams:"Son orqasi",lats:"Orqa (keng)",traps:"Trapetsiya",lowback:"Bel",calves:"Boldir"},
 calT:"Mashg'ulot kalendari",calHint:"Mashg'ulot kunini bosing — bajarildi deb belgilanadi.",doneL:"Bajarildi shu oy",wd:["Du","Se","Ch","Pa","Ju","Sh","Ya"],
@@ -226,7 +230,7 @@ menus:[[["Завтрак","Овсянка, 3 яйца"],["Обед","Курин�
 [["Завтрак","Овсянка, яйца, банан, мёд"],["Обед","Куриная грудка, рис, овощной салат"],["Перекус","Творог, орехи"],["Ужин","Рыба, гречка, огурцы и помидоры"]],
 [["Завтрак","Омлет с авокадо, цельнозерновой хлеб, ягоды"],["Обед","Говяжий стейк, киноа, овощи гриль"],["Перекус","Греческий йогурт, миндаль, протеиновый коктейль"],["Ужин","Лосось, батат, спаржа"]]],
 prog:"Программа на неделю",days:["Понедельник","Среда","Пятница"],dt:{ct:"Грудь + трицепс",bb:"Спина + бицепс",ls:"Ноги + плечи",lg:"Ноги + ягодицы",up:"Верх тела",gc:"Ягодицы + пресс"},
-hb:"База: многосуставные упражнения — растёт сила и масса.",hp:"База + изоляция: добиваем отдельные мышцы — рельеф и форма.",base:"база",iso:"изоляция",s:" с",mi:" мин",musT:"Музыка для тренировки",musL:{cardio:"Кардио",heavy:"Тяжёлый день",calm:"Растяжка и отдых"},trk:"треков",musN:"Нажми на трек — откроется в YouTube Music. Кнопки внизу — целые подборки.",cardio:"кардио",absT:"Пресс — в конце каждой тренировки",cardT:"Кардио",cf:["Похудение: 4 раза в неделю — после силовой или в отдельный день.","Форма: 2–3 раза в неделю.","Масса: 2 раза в неделю, коротко — чтобы не сжигать лишнее."],tipC:"Темп — когда можешь говорить, но с трудом. Начни с 5 минут лёгкой разминки.",
+hb:"База: многосуставные упражнения — растёт сила и масса.",hp:"База + изоляция: добиваем отдельные мышцы — рельеф и форма.",base:"база",iso:"изоляция",s:" с",mi:" мин",fin:"В конце: пресс и кардио",musT:"Музыка для тренировки",musL:{cardio:"Кардио",heavy:"Тяжёлый день",calm:"Растяжка и отдых"},trk:"треков",musN:"Нажми на трек — откроется в YouTube Music. Кнопки внизу — целые подборки.",cardio:"кардио",absT:"Пресс — в конце каждой тренировки",cardT:"Кардио",cf:["Похудение: кардио длиннее — чтобы сжигать жир. По желанию ещё раз ходьба или бег в день отдыха.","Форма: среднее кардио — для сердца и выносливости.","Масса: короткое кардио — чтобы не сжигать лишнее."],tipC:"Темп — когда можешь говорить, но с трудом. Начни с 5 минут лёгкой разминки.",
 bk:"← Назад",prim:"Основные мышцы",sec:"Помогают",front:"Спереди",backS:"Сзади",tip:"Вниз медленно 2–3 секунды, вверх мощно. Вниз — вдох, вверх — выдох.",
 mn:{chest:"Грудь",delts:"Плечи",biceps:"Бицепс",triceps:"Трицепс",forearms:"Предплечья",abs:"Пресс",quads:"Квадрицепс",glutes:"Ягодицы",hams:"Бицепс бедра",lats:"Широчайшие",traps:"Трапеция",lowback:"Поясница",calves:"Икры"},
 calT:"Календарь тренировок",calHint:"Нажми на день тренировки — отметится как выполнено.",doneL:"Выполнено в этом месяце",wd:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],
@@ -284,9 +288,8 @@ const views=[
    <p class="mus"><b>${e[2].map(g=>t.mn[g]).join(', ')}</b>${e[3].length?' · '+e[3].map(g=>t.mn[g]).join(', '):''}</p></div>
    <p class="small">${CARDIO.includes(k)?t.tipC:t.tip}</p>`}
   const cd=([k,s])=>`<button class="card" data-ex="${k}|${s}">${fig(k)}<div class="tx"><b>${nm(k)}</b><span class="pill">${fmt(s,t)}</span><span class="tag">${tg(k,t)}</span></div><span class="arrow">›</span></button>`;
-  return `<h2>${t.prog}</h2><div class="hint">${S.lvl==="b"?t.hb:t.hp}</div><button class="back" id="back" style="margin:8px 0 4px">${t.back}</button>${PLAN[S.sex][S.lvl].map((d,i)=>`<div class="day">${t.days[i]} · ${t.dt[d[0]]}</div>${d[1].map(cd).join('')}`).join('')}
-  <h3>${t.absT}</h3>${ABS[S.lvl].map(cd).join('')}
-  <h3>${t.cardT}</h3><div class="hint">${t.cf[S.goal]}</div><br>${CARD[S.goal].map(cd).join('')}
+  return `<h2>${t.prog}</h2><div class="hint">${S.lvl==="b"?t.hb:t.hp}</div><button class="back" id="back" style="margin:8px 0 4px">${t.back}</button>${PLAN[S.sex][S.lvl].map((d,i)=>`<div class="day">${t.days[i]} · ${t.dt[d[0]]}</div>${d[1].map(cd).join('')}<div class="fin">${t.fin}</div>${fin(i).map(cd).join('')}`).join('')}
+  <div class="hint" style="margin-top:12px">${t.cf[S.goal]}</div>
   <h3>${t.musT}</h3>${MUS.map(([k,q],i)=>`<details class="mu" ${i===0?'open':''}><summary><b>${t.musL[k]}</b><span>${TR[k].length} ${t.trk}</span></summary><ol>${TR[k].map(s=>`<li><a href="https://music.youtube.com/search?q=${encodeURIComponent(s)}" target="_blank" rel="noopener">${s}</a></li>`).join('')}</ol><div>${svc(q).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div></details>`).join('')}<p class="small">${t.musN}</p>`},
  t=>{const y=now.getFullYear(),mo=now.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate();
   let cells=t.wd.map(d=>`<span>${d}</span>`).join('')+'<i></i>'.repeat(first),cnt=0,tot=0;
