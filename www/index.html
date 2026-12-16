@@ -273,8 +273,7 @@ const views=[
   return `<div class="kcal"><small>${t.day}</small><strong>${r.k}</strong><small>${t.kcal}</small></div>
   <div class="mac">${[[t.p,r.p,r.p*4],[t.fa,r.fa,r.fa*9],[t.c,r.c,r.c*4]].map(m=>`<div><b>${m[1]}${t.g}</b><span>${m[0]}</span><div class="bar"><i style="width:${Math.round(m[2]/tot*100)}%"></i></div></div>`).join('')}</div>
   <label>${t.bud}</label>${seg('bud',t.buds.map((b,i)=>[i,b]),'three')}
-  <h3>${t.menu} · ${t.buds[S.bud]}</h3>${t.menus[S.bud].map((m,i)=>`<div class="card">${plate(MC[S.bud][i])}<div class="tx"><b>${m[0]}</b><p>${m[1]}</p><span class="pill">${Math.round(r.k*sh[i]/10)*10} ${t.kcal}</span></div></div>`).join('')}
-  <button class="back" id="back">${t.back}</button>`},
+  <h3>${t.menu} · ${t.buds[S.bud]}</h3>${t.menus[S.bud].map((m,i)=>`<div class="card">${plate(MC[S.bud][i])}<div class="tx"><b>${m[0]}</b><p>${m[1]}</p><span class="pill">${Math.round(r.k*sh[i]/10)*10} ${t.kcal}</span></div></div>`).join('')}`},
  t=>{
   if(S.ex){const [k,sets]=S.ex,e=EX[k];
    return `<div class="top"><button id="exback">${t.bk}</button><h2>${nm(k)}</h2></div>
@@ -285,7 +284,7 @@ const views=[
    <p class="mus"><b>${e[2].map(g=>t.mn[g]).join(', ')}</b>${e[3].length?' · '+e[3].map(g=>t.mn[g]).join(', '):''}</p></div>
    <p class="small">${CARDIO.includes(k)?t.tipC:t.tip}</p>`}
   const cd=([k,s])=>`<button class="card" data-ex="${k}|${s}">${fig(k)}<div class="tx"><b>${nm(k)}</b><span class="pill">${fmt(s,t)}</span><span class="tag">${tg(k,t)}</span></div><span class="arrow">›</span></button>`;
-  return `<h2>${t.prog}</h2><div class="hint">${S.lvl==="b"?t.hb:t.hp}</div>${PLAN[S.sex][S.lvl].map((d,i)=>`<div class="day">${t.days[i]} · ${t.dt[d[0]]}</div>${d[1].map(cd).join('')}`).join('')}
+  return `<h2>${t.prog}</h2><div class="hint">${S.lvl==="b"?t.hb:t.hp}</div><button class="back" id="back" style="margin:8px 0 4px">${t.back}</button>${PLAN[S.sex][S.lvl].map((d,i)=>`<div class="day">${t.days[i]} · ${t.dt[d[0]]}</div>${d[1].map(cd).join('')}`).join('')}
   <h3>${t.absT}</h3>${ABS[S.lvl].map(cd).join('')}
   <h3>${t.cardT}</h3><div class="hint">${t.cf[S.goal]}</div><br>${CARD[S.goal].map(cd).join('')}
   <h3>${t.musT}</h3>${MUS.map(([k,q],i)=>`<details class="mu" ${i===0?'open':''}><summary><b>${t.musL[k]}</b><span>${TR[k].length} ${t.trk}</span></summary><ol>${TR[k].map(s=>`<li><a href="https://music.youtube.com/search?q=${encodeURIComponent(s)}" target="_blank" rel="noopener">${s}</a></li>`).join('')}</ol><div>${svc(q).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div></details>`).join('')}<p class="small">${t.musN}</p>`},
