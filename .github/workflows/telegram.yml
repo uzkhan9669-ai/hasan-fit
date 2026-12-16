@@ -1,0 +1,43 @@
+name: Publish web + Telegram bot
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: www }
+      - id: d
+        uses: actions/deploy-pages@v4
+  bot:
+    needs: web
+    runs-on: ubuntu-latest
+    env:
+      TG: ${{ secrets.TELEGRAM_TOKEN }}
+      URL: https://uzkhan9669-ai.github.io/hasan-fit/
+    steps:
+      - name: Configure Telegram bot
+        if: env.TG != ''
+        run: |
+          api="https://api.telegram.org/bot$TG"
+          curl -sf "$api/setChatMenuButton" -H 'Content-Type: application/json' \
+            -d "{\"menu_button\":{\"type\":\"web_app\",\"text\":\"Hasan Fit\",\"web_app\":{\"url\":\"$URL\"}}}"
+          curl -sf "$api/setMyShortDescription" -H 'Content-Type: application/json' \
+            -d '{"short_description":"Тренировки, питание и добавки под твои параметры. Instagram: @khasan.fit"}'
+          curl -sf "$api/setMyShortDescription" -H 'Content-Type: application/json' \
+            -d '{"short_description":"Mashg‘ulot, to‘g‘ri ovqatlanish va qo‘shimchalar. Instagram: @khasan.fit","language_code":"uz"}'
+          curl -sf "$api/setMyDescription" -H 'Content-Type: application/json' \
+            -d '{"description":"Hasan Fit — личный план тренировок и питания для парней и девушек. Нажми кнопку «Hasan Fit» внизу, чтобы открыть приложение."}'
+          curl -sf "$api/setMyDescription" -H 'Content-Type: application/json' \
+            -d '{"description":"Hasan Fit — yigitlar va qizlar uchun shaxsiy mashg‘ulot va ovqatlanish rejasi. Ilovani ochish uchun pastdagi «Hasan Fit» tugmasini bosing.","language_code":"uz"}'
+          echo "Bot configured"
