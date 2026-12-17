@@ -6,7 +6,7 @@ if (!T) { console.error('TELEGRAM_TOKEN is not set'); process.exit(1); }
 const API = `${process.env.TG_API || 'https://api.telegram.org'}/bot${T}/`;
 const APP = process.env.APP_URL || 'https://uzkhan9669-ai.github.io/hasan-fit/';
 const PRICE = +(process.env.PRICE_STARS || 500);
-const FREE_UNTIL = Date.parse(process.env.FREE_UNTIL || '2026-12-31T19:00:00Z'); // 1 Jan 2027 00:00 Tashkent
+const FREE_UNTIL = Date.parse(process.env.FREE_UNTIL || '2026-12-17T03:00:00Z'); // free period ended 17 Dec 2026, 08:00 Tashkent: paid from then on
 const OWNERS = (process.env.OWNER_IDS || '').split(',').filter(Boolean).map(Number);
 const MONTH = 2592000;
 const HOOK = '/tg/' + crypto.createHash('sha256').update(T).digest('hex').slice(0, 24);
