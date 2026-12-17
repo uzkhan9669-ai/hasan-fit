@@ -125,7 +125,7 @@ body.app .wrap{display:block;padding:0;max-width:none}.app .intro{display:none}.
     <div class="tg">
       <div class="ava">HF</div>
       <div><b>Hasan Fit</b><small id="bot">bot</small></div>
-      <div class="lang"><button id="l-uz" class="on">UZ</button><button id="l-ru">RU</button></div>
+      <div class="lang"><button id="fb" aria-label="Отзывы и жалобы" title="Отзывы и жалобы">💬</button><button id="l-uz" class="on">UZ</button><button id="l-ru">RU</button></div>
     </div>
     <div class="body" id="app"></div>
     <nav id="nav" hidden></nav>
@@ -216,12 +216,12 @@ render();
         slow:'Сервер просыпается, это может занять до минуты…',err:'Не получилось связаться с сервером. Пробуем ещё раз…',again:'Повторить',
         lt:'Вход через Telegram',lp:'Чтобы открыть тренировки, питание и добавки, войди через Telegram. Пароль не нужен.',lb:'Войти через Telegram',
         wt:'Подтверди вход в Telegram',wp:'В боте нажми «Подтвердить вход» и вернись сюда. Приложение откроется само.',wb:'Открыть Telegram ещё раз',
-        ex:'Ссылка для входа устарела. Нажми ещё раз.',old:'Сессия устарела. Закрой приложение и открой его снова из бота.',pe:'После оплаты вернись сюда, приложение проверит подписку.',pc:'Есть промокод?',pi:'Промокод',pa:'Активировать',pbad:'Такого промокода нет. Проверь и попробуй ещё раз.',pused:'Этот промокод уже использован на другом аккаунте.',pslow:'Слишком много попыток. Попробуй через 10 минут.',of:'🔥 Спецпредложение',op:'Бесплатный период закончился. Открой тренировки, питание и добавки на ',per:'в месяц',one:'Один платёж, без автосписаний',pay:'Оплатить',tl:'Условия подписки',ag:'Я прочитал условия и согласен с ними'},
+        ex:'Ссылка для входа устарела. Нажми ещё раз.',old:'Сессия устарела. Закрой приложение и открой его снова из бота.',pe:'После оплаты вернись сюда, приложение проверит подписку.',pc:'Есть промокод?',pi:'Промокод',pa:'Активировать',pbad:'Такого промокода нет. Проверь и попробуй ещё раз.',pused:'Этот промокод уже использован на другом аккаунте.',pslow:'Слишком много попыток. Попробуй через 10 минут.',of:'🔥 Спецпредложение',op:'Бесплатный период закончился. Открой тренировки, питание и добавки на ',per:'в месяц',one:'Один платёж, без автосписаний',pay:'Оплатить',tl:'Условия подписки',ag:'Я прочитал условия и согласен с ними',pfull:'Все места по этому промокоду уже заняты.',pend:'Акция по этому промокоду закончилась.',pl:function(u,m,l){return 'Акция из Reels: промокод активировали '+u+' из '+m+(l?', осталось мест: '+l:', мест больше нет')}},
     uz:{chk:'Obuna tekshirilmoqda…',t:'Hasan Fit Premium',p:'Bepul davr tugadi. Davom etish uchun obuna bo‘ling: 30 kun — ',b:'Obuna bo‘lish',r:'To‘lovdan keyin ilova o‘zi ochiladi.',
         slow:'Server uyg‘onmoqda, bu bir daqiqagacha vaqt olishi mumkin…',err:'Server bilan bog‘lanib bo‘lmadi. Qayta urinib ko‘ramiz…',again:'Qayta urinish',
         lt:'Telegram orqali kirish',lp:'Mashg‘ulot, ovqatlanish va qo‘shimchalarni ochish uchun Telegram orqali kiring. Parol kerak emas.',lb:'Telegram orqali kirish',
         wt:'Telegramda kirishni tasdiqlang',wp:'Botda «Kirishni tasdiqlash» tugmasini bosing va bu yerga qayting. Ilova o‘zi ochiladi.',wb:'Telegramni qayta ochish',
-        ex:'Kirish havolasi eskirdi. Yana bir bor bosing.',old:'Sessiya eskirdi. Ilovani yoping va botdan qayta oching.',pe:'To‘lovdan keyin bu yerga qayting, ilova obunani tekshiradi.',pc:'Promokod bormi?',pi:'Promokod',pa:'Faollashtirish',pbad:'Bunday promokod yo‘q. Tekshirib, qayta urinib ko‘ring.',pused:'Bu promokod allaqachon boshqa akkauntda ishlatilgan.',pslow:'Urinishlar juda ko‘p. 10 daqiqadan keyin urinib ko‘ring.',of:'🔥 Maxsus taklif',op:'Bepul davr tugadi. Mashg‘ulot, ovqatlanish va qo‘shimchalarni oching: ',per:'oyiga',one:'Bir martalik to‘lov, avtomatik yechilmaydi',pay:'To‘lash',tl:'Obuna shartlari',ag:'Shartlarni o‘qidim va roziman'}
+        ex:'Kirish havolasi eskirdi. Yana bir bor bosing.',old:'Sessiya eskirdi. Ilovani yoping va botdan qayta oching.',pe:'To‘lovdan keyin bu yerga qayting, ilova obunani tekshiradi.',pc:'Promokod bormi?',pi:'Promokod',pa:'Faollashtirish',pbad:'Bunday promokod yo‘q. Tekshirib, qayta urinib ko‘ring.',pused:'Bu promokod allaqachon boshqa akkauntda ishlatilgan.',pslow:'Urinishlar juda ko‘p. 10 daqiqadan keyin urinib ko‘ring.',of:'🔥 Maxsus taklif',op:'Bepul davr tugadi. Mashg‘ulot, ovqatlanish va qo‘shimchalarni oching: ',per:'oyiga',one:'Bir martalik to‘lov, avtomatik yechilmaydi',pay:'To‘lash',tl:'Obuna shartlari',ag:'Shartlarni o‘qidim va roziman',pfull:'Bu promokod bo‘yicha barcha joylar band.',pend:'Bu promokod aksiyasi tugadi.',pl:function(u,m,l){return 'Reels aksiyasi: promokodni '+m+' tadan '+u+' kishi faollashtirdi'+(l?', qolgan joylar: '+l:', joy qolmadi')}}
   };
   var L=function(){return TX[HF.lang()==='ru'?'ru':'uz']};
   var get=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
@@ -300,7 +300,7 @@ render();
           +'<label style="display:flex;gap:10px;align-items:flex-start;max-width:320px;margin:0 auto;text-align:left;font-size:14px;color:#eef5ee"><input id="hf-agree" type="checkbox"'+(agreed?' checked':'')+' style="width:20px;height:20px;accent-color:#39ff14;flex:none;margin:1px 0 0"><span>'+x.ag+'</span></label>';
         payBtn=btn('hf-pay',x.pay+' '+info.price+' ⭐').replace('<button ','<button '+(agreed?'':'disabled ')).replace('margin-top:10px','margin-top:14px;opacity:'+(agreed?1:.4));
       }else{h+='<h2 style="margin:0 0 8px">'+x.t+'</h2>'+muted(x.p+info.price+' ⭐');payBtn=btn('hf-pay',x.b)}
-      h+=payBtn+'<p style="color:#8d9a8d;font-size:13px;margin-top:14px">'+(init?x.r:x.pe)+'</p>'+'<div style="margin:26px auto 0;max-width:320px"><p style="color:#8d9a8d;margin:0 0 8px">'+x.pc+'</p>'+'<input id="hf-code" placeholder="'+x.pi+'" autocapitalize="characters" autocomplete="off" style="width:100%;box-sizing:border-box;background:#0d110d;color:#eef5ee;border:1px solid #2a332a;border-radius:14px;padding:14px;font:700 16px system-ui;text-align:center;letter-spacing:1px">'+(perr?'<p style="color:#ff6b6b;font-size:13px;margin:8px 0 0">'+perr+'</p>':'')+btn('hf-promo',x.pa,1)+'</div>';
+      h+=payBtn+'<p style="color:#8d9a8d;font-size:13px;margin-top:14px">'+(init?x.r:x.pe)+'</p>'+'<div style="margin:26px auto 0;max-width:320px"><p style="color:#8d9a8d;margin:0 0 8px">'+x.pc+'</p>'+(info.promo_places?'<p style="color:#39ff14;font-size:13px;margin:0 0 8px">🎁 '+x.pl(info.promo_places.used,info.promo_places.max,info.promo_places.left)+'</p>':'')+'<input id="hf-code" placeholder="'+x.pi+'" autocapitalize="characters" autocomplete="off" style="width:100%;box-sizing:border-box;background:#0d110d;color:#eef5ee;border:1px solid #2a332a;border-radius:14px;padding:14px;font:700 16px system-ui;text-align:center;letter-spacing:1px">'+(perr?'<p style="color:#ff6b6b;font-size:13px;margin:8px 0 0">'+perr+'</p>':'')+btn('hf-promo',x.pa,1)+'</div>';
     }else if(st==='login'){
       h+='<h2 style="margin:0 0 8px">'+x.lt+'</h2>'+muted(expired?x.ex:x.lp)+btn('hf-login',x.lb);
     }else if(st==='wait'){
@@ -323,7 +323,7 @@ render();
       var bd=init?{initData:init}:{token:get('hf-token')||''};bd.code=code;b.disabled=true;
       post('/promo',bd,70000).then(function(d){
         if(d.pass){savePass(d.pass);perr='';st='idle';check();return}
-        var x=L();perr=d.error==='used'?x.pused:d.error==='slow'?x.pslow:d.error==='bad_code'?x.pbad:x.err;
+        var x=L();if(d.promo_places!==undefined&&info)info.promo_places=d.promo_places;perr=d.error==='used'?x.pused:d.error==='full'?x.pfull:d.error==='ended'?x.pend:d.error==='slow'?x.pslow:d.error==='bad_code'?x.pbad:x.err;
         if(d.error==='token'||d.error==='need_login'){set('hf-token',null);st='login';perr=''}
         else if(d.error==='stale'||d.error==='bad_init'){st='stale';perr=''}
         redraw();
@@ -344,6 +344,43 @@ render();
   document.addEventListener('visibilitychange',function(){
     if(document.hidden||HF.view()!=='result')return;
     if(st==='wait')poll(); else if(st==='pay'||st==='retry'){tries=0;st='idle';check()}
+  });
+
+  // Reviews and complaints: the 💬 button in the header opens a form; the bot server forwards the
+  // message to the owner in Telegram. Needs Telegram (or the Telegram login in the browser / APK).
+  var FB={ru:{t:'Отзывы и жалобы',h:'Напиши, что понравилось или что не так. Сообщение получит Хасан.',r:'💚 Отзыв',c:'⚠️ Жалоба',ph:'Твоё сообщение',s:'Отправить',x:'Закрыть',ok:'Спасибо! Сообщение отправлено.',short:'Напиши хотя бы пару слов.',slow:'Слишком много сообщений. Попробуй позже.',err:'Не получилось отправить. Попробуй ещё раз.',login:'Чтобы отправить, открой приложение из Telegram-бота или войди через Telegram.'},
+          uz:{t:'Fikr va shikoyatlar',h:'Nima yoqqanini yoki nima noto‘g‘ri ekanini yozing. Xabarni Hasan oladi.',r:'💚 Fikr',c:'⚠️ Shikoyat',ph:'Xabaringiz',s:'Yuborish',x:'Yopish',ok:'Rahmat! Xabar yuborildi.',short:'Kamida bir necha so‘z yozing.',slow:'Xabarlar juda ko‘p. Keyinroq urinib ko‘ring.',err:'Yuborib bo‘lmadi. Qayta urinib ko‘ring.',login:'Yuborish uchun ilovani Telegram botidan oching yoki Telegram orqali kiring.'}};
+  var fbKind='review';
+  function fbDraw(msg,good){
+    var f=FB[HF.lang()==='ru'?'ru':'uz'],el=document.getElementById('hf-fb');
+    if(!el){el=document.createElement('div');el.id='hf-fb';el.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:16px';document.body.appendChild(el)}
+    var who=init||get('hf-token');
+    var kb=function(k,txt){return '<button data-fbk="'+k+'" style="flex:1;border-radius:12px;padding:10px;font:700 14px system-ui;border:1px solid #39ff14;background:'+(fbKind===k?'#39ff14':'transparent')+';color:'+(fbKind===k?'#000':'#39ff14')+'">'+txt+'</button>'};
+    el.innerHTML='<div style="background:#0b0f0b;border:1px solid #2a332a;border-radius:20px;padding:20px;width:100%;max-width:380px;color:#eef5ee;font:15px system-ui">'
+      +'<h3 style="margin:0 0 6px">'+f.t+'</h3><p style="color:#8d9a8d;margin:0 0 14px;font-size:14px">'+f.h+'</p>'
+      +(who?'<div style="display:flex;gap:8px;margin-bottom:10px">'+kb('review',f.r)+kb('complaint',f.c)+'</div>'
+        +'<textarea id="hf-fbt" maxlength="1000" rows="5" placeholder="'+f.ph+'" style="width:100%;box-sizing:border-box;background:#0d110d;color:#eef5ee;border:1px solid #2a332a;border-radius:14px;padding:12px;font:15px system-ui;resize:vertical"></textarea>'
+        +(msg?'<p style="color:'+(good?'#39ff14':'#ff6b6b')+';font-size:14px;margin:8px 0 0">'+msg+'</p>':'')
+        +'<button id="hf-fbs" style="background:#39ff14;color:#000;border:0;border-radius:14px;padding:13px;font:800 15px system-ui;width:100%;margin-top:12px">'+f.s+'</button>'
+        :'<p style="margin:0 0 6px">'+f.login+'</p>')
+      +'<button id="hf-fbx" style="background:none;border:0;color:#8d9a8d;font:600 14px system-ui;width:100%;margin-top:10px">'+f.x+'</button></div>';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');if(!b)return;
+    if(b.id==='fb'){fbKind='review';fbDraw();return}
+    if(b.dataset&&b.dataset.fbk){var keep=(document.getElementById('hf-fbt')||{}).value||'';fbKind=b.dataset.fbk;fbDraw();document.getElementById('hf-fbt').value=keep;return}
+    if(b.id==='hf-fbx'){var el=document.getElementById('hf-fb');if(el)el.remove();return}
+    if(b.id==='hf-fbs'){
+      var f=FB[HF.lang()==='ru'?'ru':'uz'],ta=document.getElementById('hf-fbt'),txt=(ta&&ta.value||'').trim();
+      if(txt.length<3){fbDraw(f.short);document.getElementById('hf-fbt').value=txt;return}
+      var bd=init?{initData:init}:{token:get('hf-token')||''};bd.kind=fbKind;bd.text=txt;b.disabled=true;
+      post('/feedback',bd,70000).then(function(d){
+        if(d.ok){fbDraw(f.ok,1);return}
+        if(d.error==='token'||d.error==='need_login'){set('hf-token',null)}
+        fbDraw(d.error==='slow'?f.slow:(d.error==='token'||d.error==='need_login'||d.error==='stale'||d.error==='bad_init')?f.login:f.err);
+        var t2=document.getElementById('hf-fbt');if(t2)t2.value=txt;
+      }).catch(function(){fbDraw(f.err);var t2=document.getElementById('hf-fbt');if(t2)t2.value=txt});
+    }
   });
   redraw();
 })();</script>
