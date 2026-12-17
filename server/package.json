@@ -1,1 +1,0 @@
-{"name":"hasan-fit-bot","version":"1.0.0","private":true,"main":"index.js","scripts":{"start":"node index.js"},"engines":{"node":">=20"}}
