@@ -210,18 +210,18 @@ render();
   var API='https://hasan-fit-bot.onrender.com';
   var w=window.Telegram&&Telegram.WebApp, init=(w&&w.initData)||'';
   var native=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
-  var st='idle', perr='', info=null, tries=0, timer=0, busy=false, slow=false, expired=false, paidAt=0, pollT=0;
+  var agreed=false, st='idle', perr='', info=null, tries=0, timer=0, busy=false, slow=false, expired=false, paidAt=0, pollT=0;
   var TX={
     ru:{chk:'Проверяем подписку…',t:'Hasan Fit Premium',p:'Бесплатный период закончился. Чтобы продолжить, оформи подписку: 30 дней — ',b:'Оформить подписку',r:'После оплаты приложение откроется само.',
         slow:'Сервер просыпается, это может занять до минуты…',err:'Не получилось связаться с сервером. Пробуем ещё раз…',again:'Повторить',
         lt:'Вход через Telegram',lp:'Чтобы открыть тренировки, питание и добавки, войди через Telegram. Пароль не нужен.',lb:'Войти через Telegram',
         wt:'Подтверди вход в Telegram',wp:'В боте нажми «Подтвердить вход» и вернись сюда. Приложение откроется само.',wb:'Открыть Telegram ещё раз',
-        ex:'Ссылка для входа устарела. Нажми ещё раз.',old:'Сессия устарела. Закрой приложение и открой его снова из бота.',pe:'После оплаты вернись сюда, приложение проверит подписку.',pc:'Есть промокод?',pi:'Промокод',pa:'Активировать',pbad:'Такого промокода нет. Проверь и попробуй ещё раз.',pused:'Этот промокод уже использован на другом аккаунте.',pslow:'Слишком много попыток. Попробуй через 10 минут.'},
+        ex:'Ссылка для входа устарела. Нажми ещё раз.',old:'Сессия устарела. Закрой приложение и открой его снова из бота.',pe:'После оплаты вернись сюда, приложение проверит подписку.',pc:'Есть промокод?',pi:'Промокод',pa:'Активировать',pbad:'Такого промокода нет. Проверь и попробуй ещё раз.',pused:'Этот промокод уже использован на другом аккаунте.',pslow:'Слишком много попыток. Попробуй через 10 минут.',of:'🔥 Спецпредложение',op:'Бесплатный период закончился. Открой тренировки, питание и добавки на ',per:'в месяц',one:'Один платёж, без автосписаний',pay:'Оплатить',tl:'Условия подписки',ag:'Я прочитал условия и согласен с ними'},
     uz:{chk:'Obuna tekshirilmoqda…',t:'Hasan Fit Premium',p:'Bepul davr tugadi. Davom etish uchun obuna bo‘ling: 30 kun — ',b:'Obuna bo‘lish',r:'To‘lovdan keyin ilova o‘zi ochiladi.',
         slow:'Server uyg‘onmoqda, bu bir daqiqagacha vaqt olishi mumkin…',err:'Server bilan bog‘lanib bo‘lmadi. Qayta urinib ko‘ramiz…',again:'Qayta urinish',
         lt:'Telegram orqali kirish',lp:'Mashg‘ulot, ovqatlanish va qo‘shimchalarni ochish uchun Telegram orqali kiring. Parol kerak emas.',lb:'Telegram orqali kirish',
         wt:'Telegramda kirishni tasdiqlang',wp:'Botda «Kirishni tasdiqlash» tugmasini bosing va bu yerga qayting. Ilova o‘zi ochiladi.',wb:'Telegramni qayta ochish',
-        ex:'Kirish havolasi eskirdi. Yana bir bor bosing.',old:'Sessiya eskirdi. Ilovani yoping va botdan qayta oching.',pe:'To‘lovdan keyin bu yerga qayting, ilova obunani tekshiradi.',pc:'Promokod bormi?',pi:'Promokod',pa:'Faollashtirish',pbad:'Bunday promokod yo‘q. Tekshirib, qayta urinib ko‘ring.',pused:'Bu promokod allaqachon boshqa akkauntda ishlatilgan.',pslow:'Urinishlar juda ko‘p. 10 daqiqadan keyin urinib ko‘ring.'}
+        ex:'Kirish havolasi eskirdi. Yana bir bor bosing.',old:'Sessiya eskirdi. Ilovani yoping va botdan qayta oching.',pe:'To‘lovdan keyin bu yerga qayting, ilova obunani tekshiradi.',pc:'Promokod bormi?',pi:'Promokod',pa:'Faollashtirish',pbad:'Bunday promokod yo‘q. Tekshirib, qayta urinib ko‘ring.',pused:'Bu promokod allaqachon boshqa akkauntda ishlatilgan.',pslow:'Urinishlar juda ko‘p. 10 daqiqadan keyin urinib ko‘ring.',of:'🔥 Maxsus taklif',op:'Bepul davr tugadi. Mashg‘ulot, ovqatlanish va qo‘shimchalarni oching: ',per:'oyiga',one:'Bir martalik to‘lov, avtomatik yechilmaydi',pay:'To‘lash',tl:'Obuna shartlari',ag:'Shartlarni o‘qidim va roziman'}
   };
   var L=function(){return TX[HF.lang()==='ru'?'ru':'uz']};
   var get=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
@@ -287,7 +287,20 @@ render();
     if(st==='idle'){st='checking';setTimeout(start,0)}
     var x=L(),h=logo;
     if(st==='pay'&&info){
-      h+='<h2 style="margin:0 0 8px">'+x.t+'</h2>'+muted(x.p+info.price+' ⭐')+btn('hf-pay',x.b)+'<p style="color:#8d9a8d;font-size:13px;margin-top:14px">'+(init?x.r:x.pe)+'</p>'+'<div style="margin:26px auto 0;max-width:320px"><p style="color:#8d9a8d;margin:0 0 8px">'+x.pc+'</p>'+'<input id="hf-code" placeholder="'+x.pi+'" autocapitalize="characters" autocomplete="off" style="width:100%;box-sizing:border-box;background:#0d110d;color:#eef5ee;border:1px solid #2a332a;border-radius:14px;padding:14px;font:700 16px system-ui;text-align:center;letter-spacing:1px">'+(perr?'<p style="color:#ff6b6b;font-size:13px;margin:8px 0 0">'+perr+'</p>':'')+btn('hf-promo',x.pa,1)+'</div>';
+      var payBtn;
+      if(info.days&&info.terms){ // one-time offer with terms; the server sends the price, the period and the terms
+        var ru=HF.lang()==='ru',mo=Math.max(1,Math.round(info.days/30)),n10=mo%10,n100=mo%100;
+        var per=ru?mo+' '+(n10===1&&n100!==11?'месяц':n10>=2&&n10<=4&&(n100<10||n100>=20)?'месяца':'месяцев'):mo+' oy';
+        var tt=String(info.terms[ru?'ru':'uz']||info.terms.ru||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        h+='<div style="display:inline-block;background:#39ff14;color:#000;font:800 13px system-ui;border-radius:99px;padding:6px 14px;margin:0 0 12px">'+x.of+'</div>'
+          +'<h2 style="margin:0 0 8px">'+x.t+'</h2>'+muted(x.op+per+'.')
+          +'<p style="margin:0 0 4px;font:800 34px system-ui;color:#eef5ee">'+(info.was?'<s style="color:#8d9a8d;font-size:20px;font-weight:600;margin-right:10px">'+info.was+' ⭐</s>':'')+info.price+' ⭐</p>'
+          +'<p style="color:#8d9a8d;font-size:13px;margin:0 0 16px">≈'+Math.round(info.price/mo)+' ⭐ '+x.per+' · '+x.one+'</p>'
+          +'<details style="max-width:320px;margin:0 auto 10px;text-align:left;background:#0d110d;border:1px solid #2a332a;border-radius:14px;padding:10px 14px"><summary style="cursor:pointer;color:#39ff14;font-weight:700">'+x.tl+'</summary><div style="white-space:pre-line;color:#c8d3c8;font-size:13px;line-height:1.45;margin-top:8px;max-height:45vh;overflow:auto">'+tt+'</div></details>'
+          +'<label style="display:flex;gap:10px;align-items:flex-start;max-width:320px;margin:0 auto;text-align:left;font-size:14px;color:#eef5ee"><input id="hf-agree" type="checkbox"'+(agreed?' checked':'')+' style="width:20px;height:20px;accent-color:#39ff14;flex:none;margin:1px 0 0"><span>'+x.ag+'</span></label>';
+        payBtn=btn('hf-pay',x.pay+' '+info.price+' ⭐').replace('<button ','<button '+(agreed?'':'disabled ')).replace('margin-top:10px','margin-top:14px;opacity:'+(agreed?1:.4));
+      }else{h+='<h2 style="margin:0 0 8px">'+x.t+'</h2>'+muted(x.p+info.price+' ⭐');payBtn=btn('hf-pay',x.b)}
+      h+=payBtn+'<p style="color:#8d9a8d;font-size:13px;margin-top:14px">'+(init?x.r:x.pe)+'</p>'+'<div style="margin:26px auto 0;max-width:320px"><p style="color:#8d9a8d;margin:0 0 8px">'+x.pc+'</p>'+'<input id="hf-code" placeholder="'+x.pi+'" autocapitalize="characters" autocomplete="off" style="width:100%;box-sizing:border-box;background:#0d110d;color:#eef5ee;border:1px solid #2a332a;border-radius:14px;padding:14px;font:700 16px system-ui;text-align:center;letter-spacing:1px">'+(perr?'<p style="color:#ff6b6b;font-size:13px;margin:8px 0 0">'+perr+'</p>':'')+btn('hf-promo',x.pa,1)+'</div>';
     }else if(st==='login'){
       h+='<h2 style="margin:0 0 8px">'+x.lt+'</h2>'+muted(expired?x.ex:x.lp)+btn('hf-login',x.lb);
     }else if(st==='wait'){
@@ -318,9 +331,15 @@ render();
     }
     else if(b.id==='hf-open'){var p=pending();if(p)open(p.url);else{st='login';redraw()}}
     else if(b.id==='hf-pay'&&info){
+      if(info.terms&&!agreed)return;
       if(init&&w.openInvoice)w.openInvoice(info.invoice,function(s){if(s==='paid'){paidAt=Date.now();st='checking';redraw();setTimeout(check,1500)}});
       else{paidAt=Date.now()-60000;open(info.invoice)} // back from Telegram, the visibility handler checks again
     }
+  });
+  document.addEventListener('change',function(e){
+    if(!e.target||e.target.id!=='hf-agree')return;
+    agreed=!!e.target.checked;var b=document.getElementById('hf-pay');
+    if(b){b.disabled=!agreed;b.style.opacity=agreed?1:.4}
   });
   document.addEventListener('visibilitychange',function(){
     if(document.hidden||HF.view()!=='result')return;
