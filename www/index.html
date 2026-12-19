@@ -53,7 +53,7 @@ input:focus,button:focus-visible{outline:2px solid var(--g);outline-offset:1px}
 .mac b{display:block;font:700 19px Unbounded,sans-serif}.mac span{font-size:12px;color:var(--mute)}
 .bar{height:5px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
 .card{width:100%;text-align:left;color:inherit;font:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;margin-bottom:8px;display:flex;gap:12px;align-items:center}
-button.card{cursor:pointer}button.card:hover{border-color:#2c4a24}
+.fscan{border-color:#2c4a24;margin:2px 0 10px}.fcam{width:52px;height:52px;border-radius:50%;background:#0f1a0d;border:1px solid var(--g);display:grid;place-items:center;font-size:24px;flex:none}button.card{cursor:pointer}button.card:hover{border-color:#2c4a24}
 .card svg.pic{flex:none;width:78px;height:78px;border-radius:14px;background:#070907;border:1px solid var(--line)}
 .card .tx{flex:1}
 .card b{font-size:14px;display:block}
@@ -382,6 +382,97 @@ render();
         var t2=document.getElementById('hf-fbt');if(t2)t2.value=txt;
       }).catch(function(){fbDraw(f.err);var t2=document.getElementById('hf-fbt');if(t2)t2.value=txt});
     }
+  });
+  // Food photo: the 📸 card on the nutrition screen. The photo is made smaller here, the bot server
+  // checks access and the daily limit and asks Gemini; the weight can be corrected and everything is
+  // recalculated from the per-100 g values. The same feature works in the bot (send it a photo).
+  var FD={ru:{t:'Калории по фото',h:'Сфоткай тарелку сверху, при хорошем свете. Я узнаю блюдо и посчитаю калории и БЖУ.',cam:'📷 Сфотографировать',gal:'🖼 Выбрать из галереи',wait:'Смотрю на фото и считаю…',w:'Вес, г',kcal:'ккал',p:'Белки',f:'Жиры',c:'Углеводы',g:'г',
+            hint:'Это примерная оценка. Если вес другой, поправь его: всё пересчитается.',left:function(n,m){return 'Фото на сегодня: осталось '+n+' из '+m+'.'},more:'📸 Ещё фото',x:'Закрыть',
+            no_key:'Подсчёт калорий по фото скоро заработает. Попробуй чуть позже.',quota:'Сейчас слишком много фото сразу. Попробуй через несколько минут.',retry:'Не получилось посчитать. Попробуй ещё раз.',
+            limit:function(m){return 'На сегодня лимит: '+m+' фото в день. Завтра можно снова.'},busy:'Ещё считаю прошлое фото, подожди пару секунд.',not_food:'Не вижу на фото еды. Сфоткай тарелку сверху, при хорошем свете.',
+            premium:'Подсчёт калорий по фото входит в Hasan Fit Premium.',login:'Чтобы посчитать, открой приложение из Telegram-бота или войди через Telegram.',bad:'Не получилось открыть фото. Выбери другое.'},
+          uz:{t:'Rasm bo‘yicha kaloriya',h:'Likopchani yuqoridan, yorug‘da suratga oling. Taomni aniqlab, kaloriya, oqsil, yog‘ va uglevodni hisoblayman.',cam:'📷 Suratga olish',gal:'🖼 Galereyadan tanlash',wait:'Rasmni ko‘rib, hisoblayapman…',w:'Vazn, g',kcal:'kkal',p:'Oqsil',f:'Yog‘',c:'Uglevod',g:'g',
+            hint:'Bu taxminiy hisob. Vazn boshqacha bo‘lsa, uni to‘g‘rilang: hammasi qayta hisoblanadi.',left:function(n,m){return 'Bugungi rasmlar: '+m+' tadan '+n+' ta qoldi.'},more:'📸 Yana rasm',x:'Yopish',
+            no_key:'Rasm bo‘yicha kaloriya hisobi tez orada ishlaydi. Birozdan keyin urinib ko‘ring.',quota:'Hozir rasmlar juda ko‘p. Bir necha daqiqadan keyin urinib ko‘ring.',retry:'Hisoblab bo‘lmadi. Qayta urinib ko‘ring.',
+            limit:function(m){return 'Bugungi limit: kuniga '+m+' ta rasm. Ertaga yana mumkin.'},busy:'Oldingi rasmni hali hisoblayapman, biroz kuting.',not_food:'Rasmda ovqat ko‘rinmayapti. Likopchani yuqoridan, yorug‘da suratga oling.',
+            premium:'Rasm bo‘yicha kaloriya hisobi Hasan Fit Premium tarkibida.',login:'Hisoblash uchun ilovani Telegram botidan oching yoki Telegram orqali kiring.',bad:'Rasmni ochib bo‘lmadi. Boshqasini tanlang.'}};
+  var fd={st:'pick',msg:'',img:'',r:null,g:0};
+  var esc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
+  function fdDraw(){
+    var f=FD[HF.lang()==='ru'?'ru':'uz'],el=document.getElementById('hf-fd');
+    if(!el){el=document.createElement('div');el.id='hf-fd';el.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto';document.body.appendChild(el)}
+    var b1=function(id,txt){return '<button id="'+id+'" style="background:#39ff14;color:#000;border:0;border-radius:14px;padding:14px;font:800 15px system-ui;width:100%;margin-top:10px">'+txt+'</button>'};
+    var b2=function(id,txt){return '<button id="'+id+'" style="background:transparent;color:#39ff14;border:1px solid #39ff14;border-radius:14px;padding:13px;font:700 15px system-ui;width:100%;margin-top:10px">'+txt+'</button>'};
+    var pic=fd.img?'<img src="'+fd.img+'" alt="" style="width:100%;max-height:34vh;object-fit:cover;border-radius:14px;margin-bottom:12px;display:block">':'';
+    var h='<h3 style="margin:0 0 6px">'+f.t+'</h3>';
+    if(fd.st==='wait')h+=pic+'<p style="color:#39ff14;margin:4px 0">'+f.wait+'</p>';
+    else if(fd.st==='res'&&fd.r){
+      var r=fd.r,g=fd.g,v=function(x){return Math.round(x*g/100)};
+      var cell=function(n,l){return '<div style="flex:1;background:#0d110d;border:1px solid #2a332a;border-radius:12px;padding:8px 4px;text-align:center"><b style="font-size:16px">'+n+' '+f.g+'</b><div style="color:#8d9a8d;font-size:12px">'+l+'</div></div>'};
+      var gb=function(d){return '<button data-fdg="'+d+'" style="flex:none;width:46px;background:#0d110d;color:#39ff14;border:1px solid #2a332a;border-radius:12px;font:800 15px system-ui">'+(d>0?'+':'−')+Math.abs(d)+'</button>'};
+      h+=pic+'<p style="margin:0;font:800 18px system-ui">🍽 '+esc(r.name)+'</p>'+(r.items?'<p style="color:#8d9a8d;margin:2px 0 0;font-size:14px">'+esc(r.items)+'</p>':'')
+        +'<p style="text-align:center;margin:12px 0 8px"><b style="font:800 34px system-ui;color:#39ff14" id="hf-fdk">'+v(r.k100)+'</b> <span style="color:#8d9a8d">'+f.kcal+'</span></p>'
+        +'<div id="hf-fdm" style="display:flex;gap:6px">'+cell(v(r.p100),f.p)+cell(v(r.f100),f.f)+cell(v(r.c100),f.c)+'</div>'
+        +'<label style="display:block;color:#8d9a8d;font-size:13px;margin:12px 0 4px">'+f.w+'</label><div style="display:flex;gap:6px">'+gb(-50)+gb(-10)
+        +'<input id="hf-fdw" type="number" inputmode="numeric" min="10" max="3000" value="'+g+'" style="flex:1;min-width:0;box-sizing:border-box;background:#0d110d;color:#eef5ee;border:1px solid #2a332a;border-radius:12px;padding:12px;font:800 18px system-ui;text-align:center">'
+        +gb(10)+gb(50)+'</div><p style="color:#8d9a8d;font-size:13px;margin:10px 0 0">'+f.hint+(fd.left!=null?'<br>'+f.left(fd.left,fd.per):'')+'</p>'+b2('hf-fdmore',f.more);
+    }else{
+      h+=pic+'<p style="color:#8d9a8d;margin:0 0 6px;font-size:14px">'+f.h+'</p>'+(fd.msg?'<p style="color:#ff6b6b;font-size:14px;margin:8px 0 0">'+fd.msg+'</p>':'')+b1('hf-fdcam',f.cam)+b2('hf-fdgal',f.gal);
+    }
+    el.innerHTML='<div style="background:#0b0f0b;border:1px solid #2a332a;border-radius:20px;padding:18px;width:100%;max-width:400px;color:#eef5ee;font:15px system-ui;margin:auto">'+h
+      +'<button id="hf-fdx" style="background:none;border:0;color:#8d9a8d;font:600 14px system-ui;width:100%;margin-top:10px;padding:8px">'+f.x+'</button></div>'
+      +'<input id="hf-fdf1" type="file" accept="image/*" capture="environment" style="display:none"><input id="hf-fdf2" type="file" accept="image/*" style="display:none">';
+  }
+  function fdRecalc(){
+    var r=fd.r;if(!r)return;var f=FD[HF.lang()==='ru'?'ru':'uz'],g=fd.g,v=function(x){return Math.round(x*g/100)};
+    var k=document.getElementById('hf-fdk'),m=document.getElementById('hf-fdm');if(k)k.textContent=v(r.k100);
+    if(m){var b=m.querySelectorAll('b');if(b.length===3){b[0].textContent=v(r.p100)+' '+f.g;b[1].textContent=v(r.f100)+' '+f.g;b[2].textContent=v(r.c100)+' '+f.g}}
+  }
+  // make the photo at most 1024 px on the long side, JPEG: small enough to send quickly
+  function fdShrink(file,cb){
+    var url=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){
+      var s=Math.min(1,1024/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(im.naturalWidth*s));c.height=Math.max(1,Math.round(im.naturalHeight*s));
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
+      try{cb(c.toDataURL('image/jpeg',0.8))}catch(e){cb(null)}
+    };
+    im.onerror=function(){URL.revokeObjectURL(url);cb(null)};im.src=url;
+  }
+  function fdSend(file){
+    var f=FD[HF.lang()==='ru'?'ru':'uz'];
+    if(!(init||get('hf-token'))){fd.st='pick';fd.msg=f.login;fdDraw();return}
+    fd.st='wait';fd.msg='';fd.img='';fdDraw();
+    fdShrink(file,function(data){
+      if(!data){fd.st='pick';fd.msg=f.bad;fdDraw();return}
+      fd.img=data;fdDraw();
+      var bd=init?{initData:init}:{token:get('hf-token')||''};if(get('hf-pass'))bd.pass=get('hf-pass');
+      bd.image=data.slice(data.indexOf(',')+1);bd.mime='image/jpeg';bd.lang=HF.lang()==='ru'?'ru':'uz';
+      post('/food',bd,90000).then(function(d){
+        fd.left=d.left;fd.per=d.per_day;
+        if(d.food){fd.r=d.food;fd.g=d.food.grams;fd.st='res';fdDraw();return}
+        if(d.error==='token'||d.error==='need_login')set('hf-token',null);
+        fd.st='pick';fd.msg=d.not_food?f.not_food:d.error==='limit'?f.limit(d.per_day):(d.error==='token'||d.error==='need_login'||d.error==='stale'||d.error==='bad_init')?f.login:(f[d.error]||f.retry);
+        if(d.not_food&&d.left!=null)fd.msg+=' '+f.left(d.left,d.per_day);
+        fdDraw();
+      }).catch(function(){fd.st='pick';fd.msg=f.retry;fdDraw()});
+    });
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');if(!b)return;
+    if(b.id==='hf-food'){fd={st:'pick',msg:'',img:'',r:null,g:0};fdDraw();return}
+    if(b.id==='hf-fdx'){var el=document.getElementById('hf-fd');if(el)el.remove();return}
+    if(b.id==='hf-fdcam'||b.id==='hf-fdgal'){var i=document.getElementById(b.id==='hf-fdcam'?'hf-fdf1':'hf-fdf2');if(i)i.click();return}
+    if(b.id==='hf-fdmore'){fd={st:'pick',msg:'',img:'',r:null,g:0};fdDraw();return}
+    if(b.dataset&&b.dataset.fdg&&fd.r){fd.g=Math.min(3000,Math.max(10,fd.g+(+b.dataset.fdg)));var w2=document.getElementById('hf-fdw');if(w2)w2.value=fd.g;fdRecalc();return}
+  });
+  document.addEventListener('change',function(e){
+    var t=e.target;if(!t||(t.id!=='hf-fdf1'&&t.id!=='hf-fdf2'))return;
+    var file=t.files&&t.files[0];if(file)fdSend(file);
+  });
+  document.addEventListener('input',function(e){
+    if(!e.target||e.target.id!=='hf-fdw'||!fd.r)return;var n=parseInt(e.target.value,10);
+    if(n>=10&&n<=3000){fd.g=n;fdRecalc()}
   });
   redraw();
 })();</script>
