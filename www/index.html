@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050605">
+<!doctype html><html lang="ru"><head><script>window.HF_BUILD="cfc022656b"</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050605">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>(function(){try{var w=window.Telegram&&Telegram.WebApp;if(!w||!w.initData)return;w.ready();w.expand();w.disableVerticalSwipes&&w.disableVerticalSwipes();w.setHeaderColor&&w.setHeaderColor("#050605");w.setBackgroundColor&&w.setBackgroundColor("#050605");w.onEvent&&w.onEvent("viewportChanged",function(){if(!w.isExpanded)w.expand()});setTimeout(function(){w.expand()},300)}catch(e){}})()</script>
 <title>Hasan Fit mini-app</title>
@@ -216,6 +216,7 @@ window.HF={run:c=>{eval(c);render()},render:()=>render(),lang:()=>S.lang,view:()
 render();
 }
 </script>
+<script>(function(){try{if(location.protocol!=="https:"||!window.fetch)return;fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/HF_BUILD="(\w+)"/.exec(t);if(m&&m[1]!==window.HF_BUILD&&location.search.indexOf("v="+m[1])<0)location.replace(location.pathname+"?v="+m[1]+location.hash)}).catch(function(){})}catch(e){}})()</script>
 <script>(function(){
   // Subscription gate. The paid part of the app is not on this page: the bot server sends it
   // only to someone it has checked (Telegram initData, or a login token in the browser / APK).
