@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><script>window.HF_BUILD="ed38be78b1"</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050605">
+<!doctype html><html lang="ru"><head><script>window.HF_BUILD="63e4b3f2e3"</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050605">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>(function(){try{var w=window.Telegram&&Telegram.WebApp;if(!w||!w.initData)return;w.ready();w.expand();w.disableVerticalSwipes&&w.disableVerticalSwipes();w.setHeaderColor&&w.setHeaderColor("#050605");w.setBackgroundColor&&w.setBackgroundColor("#050605");w.onEvent&&w.onEvent("viewportChanged",function(){if(!w.isExpanded)w.expand()});setTimeout(function(){w.expand()},300)}catch(e){}})()</script>
 <title>Hasan Fit mini-app</title>
@@ -227,7 +227,7 @@ render();
   var API='https://hasan-fit-bot.onrender.com';
   var w=window.Telegram&&Telegram.WebApp, init=(w&&w.initData)||'';
   var native=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
-  var agreed=false, st='idle', perr='', info=null, tries=0, timer=0, busy=false, slow=false, expired=false, paidAt=0, pollT=0;
+  var popen=false, agreed=false, st='idle', perr='', info=null, tries=0, timer=0, busy=false, slow=false, expired=false, paidAt=0, pollT=0;
   var TX={
     ru:{chk:'Проверяем подписку…',t:'Hasan Fit Premium',p:'Бесплатный период закончился. Чтобы продолжить, оформи подписку: 30 дней — ',b:'Оформить подписку',r:'После оплаты приложение откроется само.',
         slow:'Сервер просыпается, это может занять до минуты…',err:'Не получилось связаться с сервером. Пробуем ещё раз…',again:'Повторить',
@@ -325,7 +325,7 @@ render();
           +'<label style="display:flex;gap:10px;align-items:flex-start;max-width:320px;margin:0 auto;text-align:left;font-size:14px;color:#eef5ee"><input id="hf-agree" type="checkbox"'+(agreed?' checked':'')+' style="width:20px;height:20px;accent-color:#39ff14;flex:none;margin:1px 0 0"><span>'+x.ag+'</span></label>';
         payBtn=btn('hf-pay',x.pay+' '+info.price+' ⭐').replace('<button ','<button '+(agreed?'':'disabled ')).replace('margin-top:10px','margin-top:14px;opacity:'+(agreed?1:.4));
       }else{h+='<h2 style="margin:0 0 8px">'+x.t+'</h2>'+muted(x.p+info.price+' ⭐');payBtn=btn('hf-pay',x.b)}
-      h+=payBtn+'<p style="color:#8d9a8d;font-size:13px;margin-top:14px">'+(init?x.r:x.pe)+'</p>'+'<div style="margin:26px auto 0;max-width:320px"><p style="color:#8d9a8d;margin:0 0 8px">'+x.pc+'</p>'+(info.promo_places?'<p style="color:#39ff14;font-size:13px;margin:0 0 8px">🎁 '+x.pl(info.promo_places.used,info.promo_places.max,info.promo_places.left)+'</p>':'')+'<input id="hf-code" placeholder="'+x.pi+'" autocapitalize="characters" autocomplete="off" style="width:100%;box-sizing:border-box;background:#0d110d;color:#eef5ee;border:1px solid #2a332a;border-radius:14px;padding:14px;font:700 16px system-ui;text-align:center;letter-spacing:1px">'+(perr?'<p style="color:#ff6b6b;font-size:13px;margin:8px 0 0">'+perr+'</p>':'')+btn('hf-promo',x.pa,1)+'</div>';
+      h+=payBtn+'<div style="margin:10px auto 0;max-width:320px">'+(popen||perr?'':'<button id="hf-popen" style="width:100%;background:none;color:#39ff14;border:1.5px solid #39ff14;border-radius:14px;padding:13px;font:700 16px system-ui;cursor:pointer">🎁 '+x.pi+'</button>')+((popen||perr)?'<p style="color:#8d9a8d;margin:6px 0 8px">'+x.pc+'</p>'+(info.promo_places?'<p style="color:#39ff14;font-size:13px;margin:0 0 8px">🎁 '+x.pl(info.promo_places.used,info.promo_places.max,info.promo_places.left)+'</p>':'')+'<input id="hf-code" placeholder="'+x.pi+'" autocapitalize="characters" autocomplete="off" style="width:100%;box-sizing:border-box;background:#0d110d;color:#eef5ee;border:1px solid #2a332a;border-radius:14px;padding:14px;font:700 16px system-ui;text-align:center;letter-spacing:1px">'+(perr?'<p style="color:#ff6b6b;font-size:13px;margin:8px 0 0">'+perr+'</p>':'')+btn('hf-promo',x.pa,1):'')+'</div><p style="color:#8d9a8d;font-size:13px;margin-top:14px">'+(init?x.r:x.pe)+'</p>';
     }else if(st==='login'){
       h+='<h2 style="margin:0 0 8px">'+x.lt+'</h2>'+muted(expired?x.ex:x.lp)+btn('hf-login',x.lb);
     }else if(st==='wait'){
@@ -339,10 +339,12 @@ render();
     }
     return '<div style="text-align:center;padding:36px 6px 10px">'+h+'<p style="margin-top:22px"><button id="back" style="background:none;border:0;color:#8d9a8d;font:600 14px system-ui">'+t.back+'</button></p></div>';
   };
+  document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='hf-code'){var b=document.getElementById('hf-promo');if(b&&!b.disabled)b.click()}});
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('button');if(!b)return;
     if(b.id==='hf-retry'){tries=0;st='idle';check()}
     else if(b.id==='hf-login')login();
+    else if(b.id==='hf-popen'){popen=true;redraw();setTimeout(function(){var i=document.getElementById('hf-code');if(i)i.focus()},50)}
     else if(b.id==='hf-promo'){
       var inp=document.getElementById('hf-code'),code=inp&&inp.value.trim();if(!code)return;
       var bd=init?{initData:init}:{token:get('hf-token')||''};bd.code=code;b.disabled=true;
