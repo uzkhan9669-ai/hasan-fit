@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><script>window.HF_BUILD="f24001f2cd"</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050605">
+<!doctype html><html lang="ru"><head><script>window.HF_BUILD="d5cf05ee0a"</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050605">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>(function(){try{var w=window.Telegram&&Telegram.WebApp;if(!w||!w.initData)return;w.ready();w.expand();w.disableVerticalSwipes&&w.disableVerticalSwipes();w.setHeaderColor&&w.setHeaderColor("#050605");w.setBackgroundColor&&w.setBackgroundColor("#050605");w.onEvent&&w.onEvent("viewportChanged",function(){if(!w.isExpanded)w.expand()});setTimeout(function(){w.expand()},300)}catch(e){}})()</script>
 <title>Hasan Fit mini-app</title>
@@ -190,7 +190,7 @@ app.addEventListener('click',e=>{
   if(b.dataset.k){const v=b.dataset.v;S[b.dataset.k]=isNaN(v)?v:+v;if(S.view==="result")try{const pr=JSON.parse(localStorage.getItem('hf-prof')||'null');if(pr){pr[b.dataset.k]=S[b.dataset.k];localStorage.setItem('hf-prof',JSON.stringify(pr))}}catch(e){}render();return}
   if(b.dataset.wsel){S.wsel=b.dataset.wsel==="all"?"all":+b.dataset.wsel;render();return}
   if(b.id==="pick-uz"||b.id==="pick-ru"){S.lang=b.id.slice(5);try{localStorage.setItem('hf-lang',S.lang)}catch(e){}window.HFsync&&HFsync();S.view="days";render();return}
-  if(b.dataset.swap){const [o,a]=b.dataset.swap.split('|');if(a===o)delete S.swap[o];else S.swap[o]=a;try{const pr=JSON.parse(localStorage.getItem('hf-prof')||'null');if(pr){pr.swap=S.swap;localStorage.setItem('hf-prof',JSON.stringify(pr))}}catch(e){}S.ex=[a,S.ex[1],o];render();return}
+  if(b.dataset.swap){const [o,a]=b.dataset.swap.split('|');delete S.swap[o];S.swap[o]=a;try{const pr=JSON.parse(localStorage.getItem('hf-prof')||'null');if(pr){pr.swap=S.swap;localStorage.setItem('hf-prof',JSON.stringify(pr))}}catch(e){}S.ex=[a,S.ex[1],o];render();return}
   if(b.dataset.sp){const k=b.dataset.sp;S.sup=S.sup.includes(k)?S.sup.filter(x=>x!==k):[...S.sup,k];render();return}
   if(b.dataset.wd){const i=+b.dataset.wd;if(S.days.includes(i))S.days=S.days.filter(x=>x!==i);else if(S.days.length<6)S.days=[...S.days,i].sort();render();return}
   if(b.id==="daysok"){if(S.days.length){S.view="form";render();app.scrollTop=0}return}
