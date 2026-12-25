@@ -1,8 +1,8 @@
-<!doctype html><html lang="ru"><head><script>window.HF_BUILD="498e088a44"</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050605">
+<!doctype html><html lang="ru"><head><script>window.HF_BUILD="bc860c9b89"</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050605">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>(function(){try{var w=window.Telegram&&Telegram.WebApp;if(!w||!w.initData)return;w.ready();w.expand();w.disableVerticalSwipes&&w.disableVerticalSwipes();w.setHeaderColor&&w.setHeaderColor("#050605");w.setBackgroundColor&&w.setBackgroundColor("#050605");w.onEvent&&w.onEvent("viewportChanged",function(){if(!w.isExpanded)w.expand()});setTimeout(function(){w.expand()},300)}catch(e){}})()</script>
 <title>Hasan Fit mini-app</title>
-<meta name="claude:search" content="Test sample of a Telegram-style fitness mini-app called Hasan Fit, in black with neon green. A person enters sex, weight, height, age, experience and goal, and gets daily calories and macros, three budget levels of menu, a workout program with animated exercise figures and a muscle map, base exercises for beginners and isolation for experienced, a training calendar, supplement doses worked out from their weight, and a pharmacology disclaimer. Switches between Uzbek and Russian.">
+<meta name="claude:search" content="Test sample of a Telegram-style fitness mini-app called Hasan Fit, in black with neon green. A person enters sex, weight, height, age and goal, and gets daily calories and macros, three budget levels of menu, a workout program with animated exercise figures and a muscle map, base exercises for beginners and isolation for experienced, a training calendar and supplement doses worked out from their weight. Switches between Uzbek and Russian.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -30,8 +30,8 @@ h1 span{color:var(--g);text-shadow:0 0 24px rgba(57,255,20,.55)}
 .lang button.on{background:var(--g);color:#000}
 .body{flex:1;overflow-y:auto;padding:16px}
 .body::-webkit-scrollbar{width:0}
-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);background:#070907}
-nav button{background:none;border:0;color:var(--mute);font:600 11px Manrope,sans-serif;font-size:clamp(9px,2.55vw,11px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding:8px 1px 10px;cursor:pointer;display:grid;justify-items:center;gap:3px;min-height:54px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);background:#070907}
+nav button{background:none;border:0;color:var(--mute);font:600 12.5px Manrope,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;padding:8px 1px 10px;cursor:pointer;display:grid;justify-items:center;gap:3px;min-height:54px}
 nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--g)}
 h2{font:600 18px/1.2 Unbounded,sans-serif;margin:4px 0 14px}
@@ -66,12 +66,12 @@ input:focus,button:focus-visible{outline:2px solid var(--g);outline-offset:1px}
 .hint{font-size:13px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:4px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal span{font-size:11px;color:var(--mute);text-align:center}
-.cal button{aspect-ratio:1;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--mute);font:600 13px Manrope,sans-serif;cursor:pointer;padding:0;position:relative}
-.cal button.tr{color:var(--ink);border-color:#2c4a24}
-.cal button.tr::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--g)}
-.cal button.done{background:var(--g);color:#000;border-color:var(--g);box-shadow:0 0 12px rgba(57,255,20,.4)}
-.cal button.done::after{background:#000}
-.cal button.today{outline:2px solid var(--ink);outline-offset:-2px}
+.cal b{aspect-ratio:1;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--mute);font:600 13px Manrope,sans-serif;display:grid;place-items:center;position:relative}
+.cal b.tr{color:var(--ink);border-color:#2c4a24}
+.cal b.tr::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--g)}
+.cal b.done{background:var(--g);color:#000;border-color:var(--g);box-shadow:0 0 12px rgba(57,255,20,.4)}
+.cal b.done::after{background:#000}
+.cal b.today{outline:2px solid var(--ink);outline-offset:-2px}
 .stat{display:flex;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0;font-size:14px}
 .stat b{color:var(--g)}
 .water{background:var(--card);border:1px solid var(--g);border-radius:18px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:14px}
@@ -79,10 +79,9 @@ input:focus,button:focus-visible{outline:2px solid var(--g);outline-offset:1px}
 .water p{margin:0;font-size:13px;color:var(--mute)}
 .sup{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
 .sup b{font-size:14px}.sup .dose{color:var(--g);font:700 15px Manrope,sans-serif;margin:4px 0 2px}.sup p{margin:0;font-size:13.5px;color:var(--mute)}
-.warn{border:1px solid var(--warn);background:#1a1206;border-radius:18px;padding:16px;margin-bottom:10px}
-.warn h2{color:var(--warn)}
-.warn p,.warn li{font-size:14px;color:#f3e6cf}
-.warn ul{padding-left:18px;margin:8px 0}
+.lock{border:1.5px solid var(--g);background:var(--card);border-radius:18px;padding:18px 16px;margin:18px 0 10px}
+.lock b{font:600 16px/1.3 Unbounded,sans-serif}.lock ul{list-style:none;padding:0;margin:12px 0 16px}.lock li{font-size:14.5px;margin:7px 0}.lock li::before{content:"🔒";font-size:12px;margin-right:8px}
+.lock .lki{display:block;width:100%;background:none;border:0;color:var(--mute);font:600 13.5px Manrope,sans-serif;padding:12px 0 0;cursor:pointer;text-decoration:underline}
 .disc{border:1px dashed var(--warn);border-radius:14px;padding:12px;margin-bottom:12px;font-size:13.5px;color:#f3e6cf}
 .disc b{color:var(--warn)}
 .small{font-size:12.5px;color:var(--mute);margin-top:10px}
@@ -139,14 +138,13 @@ body.app .wrap{display:block;padding:0;max-width:none}.app .intro{display:none}.
 
 <script>
 {
-const T={uz:{"eLim":(n,l)=>`${n}: ${l[0]} dan ${l[1]} gacha son kiriting.`,"eTeen":"18 yoshgacha ozish rejasini bermaymiz: organizm hali o'smoqda. «Forma» yoki «Massa»ni tanlang, ovqatlanish bo'yicha esa ota-onangiz va shifokor bilan maslahatlashing.","lead":"Telegram ichidagi mini-ilova: ma'lumotlaringizni kiriting — ovqatlanish, mashg'ulot, kalendar va sport qo'shimchalari bo'yicha shaxsiy reja oling.","feat":["Yigitlar va qizlar uchun","3 xil byudjet menyusi","Animatsiyali mashqlar","Yangi va tajribali uchun","Press va kardio","O'z kunlaringni tanlaysan","Qo'shimchalar dozasi"],"note":"Test namunasi. Rasmlar chizilgan, haqiqiy ilovada o'z foto va videolaringiz bo'ladi. Raqamlar taxminiy.","bot":"mini-ilova","title":"Ma'lumotlaringiz","w":"Vazn, kg","h":"Bo'y, sm","a":"Yosh","sex":"Jins","m":"Yigit","f":"Qiz","goal":"Maqsad","g1":"Ozish","g2":"Forma","g3":"Massa","lvl":"Tajriba","lb":"Yangi boshlovchi","lp":"Tajribali","go":"Rejani olish","back":"Ma'lumotlarni o'zgartirish","nav":["Ovqat","Mashq","Kalendar","Qo'shimcha","Farma","Motivatsiya"],"days":["Dushanba","Seshanba","Chorshanba","Payshanba","Juma","Shanba","Yakshanba"],"daysT":"Qaysi kunlari mashg'ulot qilasiz?","daysH":"1 dan 6 kungacha tanlang. Dastur, ovqatlanish va qo'shimchalar shunga qarab tuziladi.","next":"Davom etish","pw":n=>`Haftasiga ${n} ta mashg'ulot`,"takeQ":"Sport qo'shimchalarini ichasizmi?","phQ":"Farmakologiya qabul qilasizmi?","yes2":"Ha","no2":"Yo'q","yes":"Ha, ichaman","no":"Yo'q, ichmayman","spn":{"prot":"Protein","gain":"Geyner","crea":"Kreatin","bcaa":"BCAA","eaa":"EAA","arg":"Arginin","cit":"Sitrullin","omega":"Omega-3","vitd":"D vitamini","pre":"Predtren / kofein","mg":"Magniy","zn":"Rux","ba":"Beta-alanin","iso":"Protein izolyati","cas":"Kazein","el":"Elektrolitlar","glu":"Glutamin","mv":"Multivitaminlar","vc":"C vitamini","col":"Kollagen","car":"L-karnitin","ash":"Ashvaganda","mel":"Melatonin"}},
-ru:{"eLim":(n,l)=>`${n}: укажи число от ${l[0]} до ${l[1]}.`,"eTeen":"До 18 лет план на похудение не даём: организм ещё растёт. Выбери «Форма» или «Масса», а по питанию посоветуйся с родителями и врачом.","lead":"Мини-приложение внутри Telegram: введи свои данные — получи личный план питания, тренировок, календарь и гид по спортивным добавкам.","feat":["Для парней и девушек","3 бюджета меню","Анимация упражнений","Новичкам и опытным","Пресс и кардио","Свои дни тренировок","Дозы добавок под тебя"],"note":"Тестовый образец. Картинки нарисованы, в настоящем приложении будут твои фото и видео. Цифры примерные.","bot":"мини-приложение","title":"Твои данные","w":"Вес, кг","h":"Рост, см","a":"Возраст","sex":"Пол","m":"Парень","f":"Девушка","goal":"Цель","g1":"Похудеть","g2":"Форма","g3":"Масса","lvl":"Опыт","lb":"Новичок","lp":"Опытный","go":"Получить план","back":"Изменить данные","nav":["Питание","Трени","Календарь","Добавки","Фарма","Мотивация"],"days":["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"],"daysT":"В какие дни будешь тренироваться?","daysH":"Выбери от 1 до 6 дней. Под них соберём программу, питание и добавки.","next":"Далее","pw":n=>`${n} ${n===1?'тренировка':n<5?'тренировки':'тренировок'} в неделю`,"takeQ":"Принимаешь спортдобавки?","phQ":"Принимаешь фармакологию?","yes2":"Да","no2":"Нет","yes":"Да, принимаю","no":"Нет, не принимаю","spn":{"prot":"Протеин","gain":"Гейнер","crea":"Креатин","bcaa":"BCAA","eaa":"EAA","arg":"Аргинин","cit":"Цитруллин","omega":"Омега-3","vitd":"Витамин D","pre":"Предтрен / кофеин","mg":"Магний","zn":"Цинк","ba":"Бета-аланин","iso":"Изолят протеина","cas":"Казеин","el":"Электролиты","glu":"Глютамин","mv":"Мультивитамины","vc":"Витамин C","col":"Коллаген","car":"L-карнитин","ash":"Ашваганда","mel":"Мелатонин"}}};
-const SP=["prot","iso","gain","cas","crea","bcaa","eaa","arg","cit","ba","glu","el","omega","vitd","mg","zn","mv","vc","col","car","ash","mel","pre"];
-const ICO=['<path d="M4 11h16M6 11a6 6 0 0 0 12 0M12 4v3"/>','<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>','<rect x="7" y="3" width="10" height="18" rx="4"/><path d="M7 12h10"/>','<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/>','<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 2 1.3 3 2.5 3C11 9 10 6 12 3z"/>'];
+const T={uz:{"eLim":(n,l)=>`${n}: ${l[0]} dan ${l[1]} gacha son kiriting.`,"eTeen":"18 yoshgacha ozish rejasini bermaymiz: organizm hali o'smoqda. «Forma» yoki «Massa»ni tanlang, ovqatlanish bo'yicha esa ota-onangiz va shifokor bilan maslahatlashing.","lead":"Telegram ichidagi mini-ilova: ma'lumotlaringizni kiriting — ovqatlanish, mashg'ulot, kalendar va sport qo'shimchalari bo'yicha shaxsiy reja oling.","feat":["Yigitlar va qizlar uchun","3 xil byudjet menyusi","Animatsiyali mashqlar","Yangi va tajribali uchun","Press va kardio","O'z kunlaringni tanlaysan","Qo'shimchalar dozasi"],"note":"Test namunasi. Rasmlar chizilgan, haqiqiy ilovada o'z foto va videolaringiz bo'ladi. Raqamlar taxminiy.","bot":"mini-ilova","title":"Ma'lumotlaringiz","w":"Vazn, kg","h":"Bo'y, sm","a":"Yosh","sex":"Jins","m":"Yigit","f":"Qiz","goal":"Maqsad","g1":"Ozish","g2":"Forma","g3":"Massa","lvl":"Tajriba","lb":"Yangi boshlovchi","lp":"Tajribali","go":"Rejani olish","back":"Ma'lumotlarni o'zgartirish","nav":["Ovqatlanish","Mashg'ulot","Kalendar"],"daysT":"Mashg'ulot kunlari","sv":"Saqlash","pw":n=>`Haftasiga ${n} ta mashg'ulot`,"wd":["Du","Se","Ch","Pa","Ju","Sh","Ya"]},
+ru:{"eLim":(n,l)=>`${n}: укажи число от ${l[0]} до ${l[1]}.`,"eTeen":"До 18 лет план на похудение не даём: организм ещё растёт. Выбери «Форма» или «Масса», а по питанию посоветуйся с родителями и врачом.","lead":"Мини-приложение внутри Telegram: введи свои данные — получи личный план питания, тренировок, календарь и гид по спортивным добавкам.","feat":["Для парней и девушек","3 бюджета меню","Анимация упражнений","Новичкам и опытным","Пресс и кардио","Свои дни тренировок","Дозы добавок под тебя"],"note":"Тестовый образец. Картинки нарисованы, в настоящем приложении будут твои фото и видео. Цифры примерные.","bot":"мини-приложение","title":"Твои данные","w":"Вес, кг","h":"Рост, см","a":"Возраст","sex":"Пол","m":"Парень","f":"Девушка","goal":"Цель","g1":"Похудеть","g2":"Форма","g3":"Масса","lvl":"Опыт","lb":"Новичок","lp":"Опытный","go":"Получить план","back":"Изменить данные","nav":["Питание","Тренировки","Календарь"],"daysT":"Дни тренировок","sv":"Сохранить","pw":n=>`${n} ${n===1?'тренировка':n<5?'тренировки':'тренировок'} в неделю`,"wd":["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]}};
+const ICO=['<path d="M4 11h16M6 11a6 6 0 0 0 12 0M12 4v3"/>','<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'];
 
-const now=new Date();
-const S={lang:"uz",w:80,h:178,a:30,sex:"m",act:2,goal:1,lvl:"b",bud:1,days:[0,2,4],takes:"n",sup:[],ph:"n",swap:{},view:"lang",tab:0,ex:null,done:{}};
-try{S.mo=!!localStorage.getItem('hf-mo');S.done=JSON.parse(localStorage.getItem('hf-done')||'{}');const l=localStorage.getItem('hf-lang');if(l){S.lang=l;S.view="days"}const pr=JSON.parse(localStorage.getItem('hf-prof')||'null');if(l&&pr){Object.assign(S,pr);if(!Array.isArray(S.days)||!S.days.length)S.days=[0,2,4];if(!Array.isArray(S.sup))S.sup=[];if(!S.takes)S.takes="n";if(!S.swap||typeof S.swap!=="object")S.swap={};S.view="result";S.tab=1}}catch(e){}
+const S={lang:"uz",w:80,h:178,a:30,sex:"m",act:2,goal:1,lvl:"b",bud:1,days:[0,2,4],takes:"n",sup:[],swap:{},view:"lang",tab:0,ex:null,done:{}};
+try{S.mo=!!localStorage.getItem('hf-mo');S.done=JSON.parse(localStorage.getItem('hf-done')||'{}');const l=localStorage.getItem('hf-lang');if(l){S.lang=l;S.view="form"}const pr=JSON.parse(localStorage.getItem('hf-prof')||'null');if(l&&pr){Object.assign(S,pr);delete S.ph;S.edit=1;if(!Array.isArray(S.days)||!S.days.length)S.days=[0,2,4];if(!Array.isArray(S.sup))S.sup=[];if(!S.takes)S.takes="n";if(!S.swap||typeof S.swap!=="object")S.swap={};S.view="result";S.tab=1}}catch(e){}
+const saveProf=()=>{try{localStorage.setItem('hf-prof',JSON.stringify({w:S.w,h:S.h,a:S.a,sex:S.sex,act:S.act,goal:S.goal,lvl:S.lvl,bud:S.bud,days:S.days,takes:S.takes,sup:S.sup,swap:S.swap}))}catch(e){}};
 const save=()=>{try{localStorage.setItem('hf-done',JSON.stringify(S.done))}catch(e){}};
 const views=[];let animate=()=>{};
 const app=document.getElementById('app'),nav=document.getElementById('nav');
@@ -168,7 +166,6 @@ function render(){
   document.getElementById('l-uz').className=S.lang==="uz"?"on":"";
   document.getElementById('l-ru').className=S.lang==="ru"?"on":"";
   if(S.view==="lang"){nav.hidden=true;app.innerHTML=`<div class="fade pick fp"><div class="hero"><img src="founder.jpg" alt="Hasan" onerror="this.parentNode.style.display='none'"><div><b>Hasan, Hasan Fit asoschisi · Хасан, основатель Hasan Fit</b><i>«Men buni sen kuchliroq bo'lishing uchun yaratdim»</i><small>«Я создал это, чтобы ты стал сильнее»</small></div></div><h2>Hasan Fit</h2><p>Tilni tanlang · Выберите язык</p><button class="go" id="pick-uz">O'zbekcha</button><button class="go alt" id="pick-ru">Русский</button></div>`;return}
-  if(S.view==="days"){nav.hidden=true;app.innerHTML=`<div class="fade"><h2>${t.daysT}</h2><p class="small" style="margin:0 0 14px">${t.daysH}</p><div class="wk">${t.days.map((d,i)=>`<button data-wd="${i}" class="${S.days.includes(i)?'on':''}">${d}<i>${S.days.includes(i)?'✓':''}</i></button>`).join('')}</div><button class="go" id="daysok" ${S.days.length?'':'disabled'}>${t.next}${S.days.length?' · '+t.pw(S.days.length):''}</button><p class="cr">${cr()}</p></div>`;return}
   if(S.view==="form"){
     nav.hidden=true;
     app.innerHTML=`<div class="fade"><h2>${t.title}</h2>
@@ -176,37 +173,39 @@ function render(){
     <div class="row"><div><label for="w">${t.w}</label><input id="w" type="number" inputmode="numeric" value="${S.w||''}"></div>
     <div><label for="h">${t.h}</label><input id="h" type="number" inputmode="numeric" value="${S.h||''}"></div>
     <div><label for="a">${t.a}</label><input id="a" type="number" inputmode="numeric" value="${S.a||''}"></div></div>
-    <label>${t.lvl}</label>${seg('lvl',[["b",t.lb],["p",t.lp]],'two')}
-    <label>${t.phQ}</label>${seg('ph',[["n",t.no2],["y",t.yes2]],'two')}
-    <label>${t.takeQ}</label>${seg('takes',[["n",t.no],["y",t.yes]],'two')}${S.takes==="y"?`<div class="sp">${SP.map(k=>`<button data-sp="${k}" class="${S.sup.includes(k)?'on':''}">${t.spn[k]}</button>`).join('')}</div>`:''}
     <label>${t.goal}</label>${seg('goal',[[0,t.g1],[1,t.g2],[2,t.g3]],'three')}
+    ${S.edit?`<label>${t.lvl}</label>${seg('lvl',[["b",t.lb],["p",t.lp]],'two')}<label id="dayl">${t.daysT} · ${t.pw(S.days.length)}</label><div class="wd7" style="margin:0 0 18px">${t.wd.map((d,i)=>`<button data-wd="${i}" class="${S.days.includes(i)?'on':''}">${d}<i>${S.days.includes(i)?'✓':''}</i></button>`).join('')}</div>`:''}
     ${S.err&&formErr()?`<p id="ferr" role="alert" style="color:#ff6b6b;font-size:14px;margin:0 0 12px">${formErr()}</p>`:''}
-    <button class="go" id="go">${t.go}</button><p class="cr">${cr()}</p></div>`;
+    <button class="go" id="go" ${S.days.length?'':'disabled'}>${S.edit?t.sv:t.go}</button><p class="cr">${cr()}</p></div>`;
   }else{
     nav.hidden=!views.length;
-    nav.innerHTML=[1,0,2,3,4,5].map(i=>`<button data-tab="${i}" class="${S.tab===i?'on':''}"><svg viewBox="0 0 24 24">${ICO[i]}</svg>${t.nav[i]}</button>`).join('');
-    app.innerHTML=`<div class="fade">${views.length?views[S.tab](t):(window.HFgate?HFgate(t):"")}<p class="cr">${cr()}</p></div>`;
-    if(S.tab===1&&S.ex)animate(S.ex[0]);
+    nav.innerHTML=[1,0,2].map(i=>`<button data-tab="${i}" class="${(S.tab===3?0:S.tab===4?1:S.tab)===i?'on':''}"><svg viewBox="0 0 24 24">${ICO[i]}</svg>${t.nav[i]}</button>`).join('');
+    app.innerHTML=`<div class="fade">${views.length&&!S.pay?views[S.tab](t):(window.HFgate?HFgate(t):"")}<p class="cr">${cr()}</p></div>`;
+    if(S.tab===1&&S.ex&&!S.pay)animate(S.ex[0]);
   }
 }
 app.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.k){const v=b.dataset.v;S[b.dataset.k]=isNaN(v)?v:+v;if(S.view==="result")try{const pr=JSON.parse(localStorage.getItem('hf-prof')||'null');if(pr){pr[b.dataset.k]=S[b.dataset.k];localStorage.setItem('hf-prof',JSON.stringify(pr))}}catch(e){}render();return}
   if(b.dataset.wsel){S.wsel=b.dataset.wsel==="all"?"all":+b.dataset.wsel;render();return}
-  if(b.id==="pick-uz"||b.id==="pick-ru"){S.lang=b.id.slice(5);try{localStorage.setItem('hf-lang',S.lang)}catch(e){}window.HFsync&&HFsync();S.view="days";render();return}
+  if(b.id==="pick-uz"||b.id==="pick-ru"){S.lang=b.id.slice(5);try{localStorage.setItem('hf-lang',S.lang)}catch(e){}window.HFsync&&HFsync();S.view="form";render();return}
+  if(b.dataset.pay){S.pay=1;render();app.scrollTop=0;return}
+  if(b.id==="payback"){S.pay=0;render();return}
+  if(b.dataset.go){S.tab=+b.dataset.go;S.spo=0;render();app.scrollTop=0;return}
+  if(b.id==="subback"){S.tab=S.tab===3?0:1;render();app.scrollTop=0;return}
   if(b.dataset.swap){const [o,a]=b.dataset.swap.split('|');delete S.swap[o];S.swap[o]=a;try{const pr=JSON.parse(localStorage.getItem('hf-prof')||'null');if(pr){pr.swap=S.swap;localStorage.setItem('hf-prof',JSON.stringify(pr))}}catch(e){}S.ex=[a,S.ex[1],o];render();return}
-  if(b.dataset.sp){const k=b.dataset.sp;S.sup=S.sup.includes(k)?S.sup.filter(x=>x!==k):[...S.sup,k];render();return}
-  if(b.dataset.wd){const i=+b.dataset.wd;if(S.days.includes(i))S.days=S.days.filter(x=>x!==i);else if(S.days.length<6)S.days=[...S.days,i].sort();render();return}
-  if(b.id==="daysok"){if(S.days.length){S.view="form";render();app.scrollTop=0}return}
+  if(b.dataset.sp){const k=b.dataset.sp,l=S.takes==="y"?S.sup:[];S.sup=l.includes(k)?l.filter(x=>x!==k):[...l,k];S.takes=S.sup.length?"y":"n";S.spo=1;saveProf();render();return}
+  if(b.dataset.wd){const i=+b.dataset.wd;if(S.days.includes(i))S.days=S.days.filter(x=>x!==i);else if(S.days.length<6)S.days=[...S.days,i].sort();S.wsel=null;render();return}
+  if(b.id==="daysed"){S.view="form";S.back=2;render();const d=document.getElementById("dayl");if(d&&d.scrollIntoView)d.scrollIntoView({block:"center"});return}
   if(b.dataset.ex){S.ex=b.dataset.ex.split('|');render();app.scrollTop=0;return}
   if(b.id==="exback"){S.ex=null;render();return}
   if(b.id==="hf-more"){S.qn=(S.qn||0)+1;render();return}
   if(b.dataset.day){const k=b.dataset.day;if(S.done[k])delete S.done[k];else S.done[k]=1;save();render();window.HFsync&&HFsync();return}
   if(b.id==="hf-mo"){S.mo=!S.mo;try{localStorage.setItem('hf-mo',S.mo?'1':'')}catch(e){}render();window.HFsync&&HFsync(S.mo);return}
-  if(b.id==="go"){for(const k of["w","h","a"]){const n=+document.getElementById(k).value;S[k]=n>0?n:0}if(formErr()){S.err=1;render();const f=document.getElementById("ferr");if(f&&f.scrollIntoView)f.scrollIntoView({block:"center"});return}S.err=0;S.view="result";S.tab=1;S.ex=null;window.HFsync&&setTimeout(()=>HFsync(),0);try{localStorage.setItem('hf-prof',JSON.stringify({w:S.w,h:S.h,a:S.a,sex:S.sex,act:S.act,goal:S.goal,lvl:S.lvl,bud:S.bud,days:S.days,takes:S.takes,sup:S.sup,ph:S.ph,swap:S.swap}))}catch(e){}render();app.scrollTop=0}
-  if(b.id==="back"){S.view="days";render();app.scrollTop=0}
+  if(b.id==="go"){for(const k of["w","h","a"]){const n=+document.getElementById(k).value;S[k]=n>0?n:0}if(formErr()){S.err=1;render();const f=document.getElementById("ferr");if(f&&f.scrollIntoView)f.scrollIntoView({block:"center"});return}S.err=0;S.view="result";S.tab=S.back||1;S.back=0;S.ex=null;S.pay=0;S.edit=1;S.wsel=null;saveProf();window.HFsync&&setTimeout(()=>HFsync(),0);window.HFredo&&HFredo();render();app.scrollTop=0}
+  if(b.id==="back"){S.view="form";S.back=0;S.pay=0;render();app.scrollTop=0}
 });
-nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tab=+b.dataset.tab;S.ex=null;render();app.scrollTop=0});
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tab=+b.dataset.tab;S.ex=null;S.pay=0;render();app.scrollTop=0});
 app.addEventListener('input',e=>{const n=+e.target.value;if(["w","h","a"].includes(e.target.id)&&n>0)S[e.target.id]=n});
 document.getElementById('l-uz').onclick=()=>{S.lang="uz";try{localStorage.setItem('hf-lang','uz')}catch(e){}render();window.HFsync&&HFsync()};
 document.getElementById('l-ru').onclick=()=>{S.lang="ru";try{localStorage.setItem('hf-lang','ru')}catch(e){}render();window.HFsync&&HFsync()};
@@ -218,8 +217,8 @@ app.addEventListener('scroll',()=>{sdnBusy=1;sdn&&sdn.classList.remove('on');cle
 try{Telegram.WebApp.onEvent('viewportChanged',sdnChk)}catch(e){}
 if(sdn)sdn.addEventListener('click',()=>{const by=Math.round((app.scrollHeight>app.clientHeight?app.clientHeight:innerHeight)*0.85);if(app.scrollHeight>app.clientHeight)app.scrollBy({top:by,behavior:'smooth'});else window.scrollBy({top:by,behavior:'smooth'})});
 if(window.MutationObserver)new MutationObserver(()=>requestAnimationFrame(sdnChk)).observe(app,{childList:true});
-window.HF={run:c=>{eval(c);render()},render:()=>render(),lang:()=>S.lang,view:()=>S.view,
- prof:()=>({l:S.lang,d:S.days,s:S.sex,v:S.lvl,g:S.goal,f:S.view==="result",done:Object.keys(S.done).slice(-60)}),set:(k,v)=>{S[k]=v;render()}};
+window.HF={run:(c,keep)=>{eval(c);if(!keep)S.pay=0;render()},clear:()=>{views.length=0;S.pay=0},has:()=>views.length>0,paying:()=>!!S.pay,free:()=>!!S.free&&views.length>0,render:()=>render(),lang:()=>S.lang,view:()=>S.view,
+ prof:()=>{let p=0,l=0;try{p=localStorage.getItem("hf-prof");l=localStorage.getItem("hf-lang")}catch(e){}const o={f:!!p};if(l||p)o.l=S.lang;if(p)Object.assign(o,{d:S.days.length?S.days:undefined,s:S.sex,v:S.lvl,g:S.goal});const dn=Object.keys(S.done);if(p||dn.length)o.done=dn.slice(-60);return o},set:(k,v)=>{if(S[k]===v)return;S[k]=v;if(S.view==="result")render()}};
 render();
 }
 </script>
@@ -227,18 +226,19 @@ render();
 <script>(function(){
   // Subscription gate. The paid part of the app is not on this page: the bot server sends it
   // only to someone it has checked (Telegram initData, or a login token in the browser / APK).
-  // On an error or a timeout nothing opens for free: the gate shows "checking" and tries again.
+  // Everyone else gets the free part (first workout, menu of one day) with the answer; the paywall opens from its lock buttons.
+  // On an error or a timeout nothing opens: the gate shows "checking" and tries again.
   var API='https://hasan-fit-bot.onrender.com';
   var w=window.Telegram&&Telegram.WebApp, init=(w&&w.initData)||'';
   var native=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
-  var popen=false, agreed=false, st='idle', perr='', info=null, tries=0, timer=0, busy=false, slow=false, expired=false, paidAt=0, pollT=0;
+  var popen=false, agreed=false, st='idle', perr='', info=null, tries=0, timer=0, busy=false, slow=false, expired=false, paidAt=0, pollT=0, seq=0, lastFree='', payMarked=false;
   var TX={
-    ru:{chk:'Проверяем подписку…',t:'Hasan Fit Premium',p:'Чтобы открыть приложение, оформи подписку: 30 дней — ',b:'Оформить подписку',r:'После оплаты приложение откроется само.',
+    ru:{chk:'Собираем твой план…',bk:'← Назад',t:'Hasan Fit Premium',p:'Чтобы открыть приложение, оформи подписку: 30 дней — ',b:'Оформить подписку',r:'После оплаты приложение откроется само.',
         slow:'Сервер просыпается, это может занять до минуты…',err:'Не получилось связаться с сервером. Пробуем ещё раз…',again:'Повторить',
         lt:'Вход через Telegram',lp:'Чтобы открыть тренировки, питание и добавки, войди через Telegram. Пароль не нужен.',lb:'Войти через Telegram',
         wt:'Подтверди вход в Telegram',wp:'В боте нажми «Подтвердить вход» и вернись сюда. Приложение откроется само.',wb:'Открыть Telegram ещё раз',
         ex:'Ссылка для входа устарела. Нажми ещё раз.',old:'Сессия устарела. Закрой приложение и открой его снова из бота.',pe:'После оплаты вернись сюда, приложение проверит подписку.',pc:'Есть промокод?',pi:'Промокод',pa:'Активировать',pbad:'Такого промокода нет. Проверь и попробуй ещё раз.',pused:'Этот промокод уже использован на другом аккаунте.',pslow:'Слишком много попыток. Попробуй через 10 минут.',of:'🔥 Спецпредложение',op:'Открой тренировки, питание и добавки на ',per:'в месяц',one:'Один платёж, без автосписаний',pay:'Оплатить',tl:'Условия подписки',ag:'Я прочитал условия и согласен с ними',pfull:'Все места по этому промокоду уже заняты.',pend:'Акция по этому промокоду закончилась.',pl:function(u,m,l){return 'Акция из Reels: промокод активировали '+u+' из '+m+(l?', осталось мест: '+l:', мест больше нет')}},
-    uz:{chk:'Obuna tekshirilmoqda…',t:'Hasan Fit Premium',p:'Ilovani ochish uchun obuna bo\'ling: 30 kun — ',b:'Obuna bo\'lish',r:'To\'lovdan keyin ilova o\'zi ochiladi.',
+    uz:{chk:'Rejangiz tayyorlanmoqda…',bk:'← Orqaga',t:'Hasan Fit Premium',p:'Ilovani ochish uchun obuna bo\'ling: 30 kun — ',b:'Obuna bo\'lish',r:'To\'lovdan keyin ilova o\'zi ochiladi.',
         slow:'Server uyg\'onmoqda, bu bir daqiqagacha vaqt olishi mumkin…',err:'Server bilan bog\'lanib bo\'lmadi. Qayta urinib ko\'ramiz…',again:'Qayta urinish',
         lt:'Telegram orqali kirish',lp:'Mashg\'ulot, ovqatlanish va qo\'shimchalarni ochish uchun Telegram orqali kiring. Parol kerak emas.',lb:'Telegram orqali kirish',
         wt:'Telegramda kirishni tasdiqlang',wp:'Botda «Kirishni tasdiqlash» tugmasini bosing va bu yerga qayting. Ilova o\'zi ochiladi.',wb:'Telegramni qayta ochish',
@@ -256,36 +256,43 @@ render();
   var open=function(u){if(native||init)location.href=u;else if(!window.open(u,'_blank'))location.href=u};
   var savePass=function(p){set('hf-pass',p);try{w&&w.CloudStorage&&w.CloudStorage.setItem('hf-pass',p)}catch(e){}};
   try{var hm=/[#&]pass=([\w.-]+)/.exec(location.hash);if(hm){savePass(hm[1]);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
-  var redraw=function(){if(HF.view()==='result')HF.render()};
+  var redraw=function(){if(HF.view()==='result'&&(!HF.has()||HF.paying()))HF.render()}; // an open free or paid page is left alone
 
   // tells the bot the language, training days and marked workouts (for the bot's language, the morning message and the streak);
   // m = true/false turns the morning message on/off. The answer says whether it is on.
-  function sync(m){
+  function sync(m,pay){
     var body=init?{initData:init}:(get('hf-token')?{token:get('hf-token')}:null);if(!body||!HF.prof)return;
-    body.p=HF.prof();if(m===true||m===false)body.m=m;
+    body.p=HF.prof();if(m===true||m===false)body.m=m;if(pay)body.pay=true;
     post('/sync',body,20000).then(function(d){if(d&&typeof d.m==='boolean'&&HF.set){set('hf-mo',d.m?'1':null);HF.set('mo',d.m)}}).catch(function(){});
   }
   window.HFsync=function(m){clearTimeout(sync.t);if(m===true||m===false)return sync(m);sync.t=setTimeout(sync,800)};
+  // the questionnaire or the training days changed: the free part has to be picked again (with Premium the app does it itself)
+  window.HFredo=function(){if(st==='ok')return;clearTimeout(timer);seq++;busy=false;lastFree='';HF.clear();st='idle'};
+  window.HFneed=function(){return st==='login'||st==='wait'};
+  var free=function(d){
+    if(d.free_day)set('hf-fd',d.free_day);
+    if(d.free&&(d.free!==lastFree||!HF.has())){lastFree=d.free;HF.run(d.free,1)}
+  };
   function check(){
     if(busy||st==='ok')return; clearTimeout(timer);
-    var body=init?{initData:init}:(get('hf-token')?{token:get('hf-token')}:null);
-    if(body&&get('hf-pass'))body.pass=get('hf-pass');
-    if(!body){st=pending()?'wait':'login';redraw();if(st==='wait')poll();return}
-    busy=true;st='checking';slow=false;redraw();
+    var body=init?{initData:init}:(get('hf-token')?{token:get('hf-token')}:{});
+    if((init||body.token)&&get('hf-pass'))body.pass=get('hf-pass');
+    body.p=HF.prof();if(get('hf-fd'))body.fd=+get('hf-fd');
+    var q=++seq;busy=true;st='checking';slow=false;redraw();
     var slowT=setTimeout(function(){if(st==='checking'){slow=true;redraw()}},5000);
     post('/access',body,70000).then(function(d){
-      busy=false;clearTimeout(slowT);
+      if(q!==seq)return; busy=false;clearTimeout(slowT);
       if(d.access&&d.code){st='ok';tries=0;try{HF.run(d.code);sync()}catch(e){st='retry';redraw();timer=setTimeout(function(){st='idle';check()},5000)}return}
       if(d.error==='stale'||d.error==='bad_init'){st='stale'}
-      else if(d.error==='token'||d.need_login){set('hf-token',null);st='login'}
+      else if(d.error==='token'||d.need_login){set('hf-token',null);st=pending()?'wait':'login';free(d);if(st==='wait')poll()}
       else if(d.invoice){
         info=d;
         if(Date.now()-paidAt<90000){st='checking';timer=setTimeout(check,3000);return} // payment is still being recorded
-        st='pay'}
+        st='pay';free(d)}
       else throw new Error('bad answer');
       tries=0;redraw();
     }).catch(function(){
-      busy=false;clearTimeout(slowT);tries++;st='retry';redraw();
+      if(q!==seq)return; busy=false;clearTimeout(slowT);tries++;st='retry';redraw();
       timer=setTimeout(check,Math.min(30000,2000*Math.pow(2,tries-1)));
     });
   }
@@ -316,6 +323,7 @@ render();
     if(st==='idle'){st='checking';setTimeout(start,0)}
     var x=L(),h=logo;
     if(st==='pay'&&info){
+      if(!payMarked){payMarked=true;setTimeout(function(){sync(null,true)},0)} // the step counter: the person saw the price
       var payBtn;
       if(info.days&&info.terms){ // one-time offer with terms; the server sends the price, the period and the terms
         var ru=HF.lang()==='ru',mo=Math.max(1,Math.round(info.days/30)),n10=mo%10,n100=mo%100;
@@ -341,7 +349,7 @@ render();
     }else{
       h+='<p>'+x.chk+'</p>'+(slow?muted(x.slow):'');
     }
-    return '<div style="text-align:center;padding:36px 6px 10px">'+h+'<p style="margin-top:22px"><button id="back" style="background:none;border:0;color:#8d9a8d;font:600 14px system-ui">'+t.back+'</button></p></div>';
+    return '<div style="text-align:center;padding:36px 6px 10px">'+h+'<p style="margin-top:22px">'+(HF.free()?'<button id="payback" style="background:none;border:0;color:#8d9a8d;font:600 15px system-ui;padding:10px 20px">'+x.bk+'</button>':'<button id="back" style="background:none;border:0;color:#8d9a8d;font:600 14px system-ui">'+t.back+'</button>')+'</p></div>';
   };
   document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='hf-code'){var b=document.getElementById('hf-promo');if(b&&!b.disabled)b.click()}});
   document.addEventListener('click',function(e){
@@ -505,5 +513,7 @@ render();
     if(n>=10&&n<=3000){fd.g=n;fdRecalc()}
   });
   redraw();
+  // the first call wakes the server while the questionnaire is being filled in, and counts the opening
+  if(init||get('hf-token'))sync();else post('/sync',{},70000).catch(function(){});
 })();</script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){})</script></body></html>
