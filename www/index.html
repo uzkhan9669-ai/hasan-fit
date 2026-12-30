@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><script>window.HF_BUILD="b03a7238b5"</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050605"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hasan Fit"><meta name="apple-mobile-web-app-status-bar-style" content="black"><style>.hf-home,.hf-home body{overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}.hf-home .body{overscroll-behavior:contain}.hf-home button,.hf-home nav{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}.hf-home textarea{font-size:16px!important}.hf-home nav[hidden]{border-top:0;background:none}</style><script>(function(){try{if(navigator.standalone===true||matchMedia("(display-mode:standalone)").matches){document.documentElement.classList.add("hf-home");addEventListener("focusout",function(){setTimeout(function(){var a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName))scrollTo(0,0)},50)})}addEventListener("beforeinstallprompt",function(e){e.preventDefault()})}catch(e){}})()</script>
+<!doctype html><html lang="ru"><head><script>window.HF_BUILD="dc82fff6c9"</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050605"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hasan Fit"><meta name="apple-mobile-web-app-status-bar-style" content="black"><style>.hf-home,.hf-home body{overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}.hf-home .body{overscroll-behavior:contain}.hf-home button,.hf-home nav{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}.hf-home textarea{font-size:16px!important}.hf-home nav[hidden]{border-top:0;background:none}</style><script>(function(){try{if(navigator.standalone===true||matchMedia("(display-mode:standalone)").matches){document.documentElement.classList.add("hf-home");addEventListener("focusout",function(){setTimeout(function(){var a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName))scrollTo(0,0)},50)})}addEventListener("beforeinstallprompt",function(e){e.preventDefault()})}catch(e){}})()</script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>(function(){try{var w=window.Telegram&&Telegram.WebApp;if(!w||!w.initData)return;w.ready();w.expand();w.disableVerticalSwipes&&w.disableVerticalSwipes();w.setHeaderColor&&w.setHeaderColor("#050605");w.setBackgroundColor&&w.setBackgroundColor("#050605");w.onEvent&&w.onEvent("viewportChanged",function(){if(!w.isExpanded)w.expand()});setTimeout(function(){w.expand()},300)}catch(e){}})()</script>
 <title>Hasan Fit mini-app</title>
@@ -431,7 +431,7 @@ render();
   // #app, so it keeps playing while the screens change; it takes its own place and covers nothing. Loaded only on the first tap.
   // YouTube's rules: at least 200x200, visible, its controls and ads stay. If a clip does not open, the line above it offers ordinary YouTube.
   var YT={ru:{o:'Открыть в YouTube',e:'Клип тут не открылся',x:'Закрыть музыку'},uz:{o:"YouTube'da ochish",e:'Klip bu yerda ochilmadi',x:'Musiqani yopish'}};
-  var yt={list:[],i:0,p:null,ready:false,n:0};
+  var yt={list:[],i:0,p:null,ready:false,n:0,h:0},YTH=['https://www.youtube-nocookie.com','https://www.youtube.com']; // if the first address refuses a clip, the second is tried once
   var ytUrl=function(id){return 'https://www.youtube.com/watch?v='+id};
   function ytApi(f){
     if(window.YT&&window.YT.Player)return f();
@@ -440,7 +440,9 @@ render();
     var s=document.createElement('script');s.id='hf-ytapi';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
   }
   function ytClose(){var el=document.getElementById('hf-yt');yt.n++;yt.p=null;yt.ready=false;if(el)el.remove()}
-  function ytFail(){ // YouTube's own message stays in the frame; our line above it offers YouTube itself
+  function ytFail(){
+    if(!yt.h){yt.h=1;yt.p=null;yt.ready=false;ytPlay();return}
+    yt.h=0; // YouTube's own message stays in the frame; our line above it offers YouTube itself
     var x=YT[HF.lang()==='ru'?'ru':'uz'],h=document.getElementById('hf-yth'),a=h&&h.querySelector('.hf-yto');if(!a)return;yt.n++;yt.p=null;yt.ready=false;
     h.querySelector('b').textContent=x.e;h.querySelector('b').style.whiteSpace='normal';
     a.textContent=x.o;a.style.cssText='flex:none;background:#39ff14;color:#000;border-radius:12px;padding:8px 12px;font:800 13px system-ui;text-decoration:none';
@@ -454,10 +456,10 @@ render();
     if(yt.p&&yt.ready){yt.p.loadVideoById(id);return}
     var n=++yt.n,b=document.getElementById('hf-ytb');yt.p=null;yt.ready=false;
     // the frame is made right in the tap, so the phone lets it start with sound where it can; YouTube needs the referrer (error 153)
-    b.innerHTML='<iframe id="hf-ytf" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0;display:block"></iframe>';
+    b.innerHTML='<iframe id="hf-ytf" src="'+YTH[yt.h]+'/embed/'+id+'?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0;display:block"></iframe>';
     ytApi(function(){
       if(n!==yt.n||!document.getElementById('hf-ytf'))return;
-      try{yt.p=new window.YT.Player('hf-ytf',{host:'https://www.youtube-nocookie.com',events:{
+      try{yt.p=new window.YT.Player('hf-ytf',{host:YTH[yt.h],events:{
         onReady:function(){if(n===yt.n)yt.ready=true},
         onStateChange:function(e){if(n===yt.n&&e.data===0&&yt.i<yt.list.length-1){yt.i++;ytPlay()}}, // the next track of the same list
         onError:function(){if(n===yt.n)ytFail()}}})}catch(e){}
