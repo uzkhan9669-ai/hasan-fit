@@ -1,9 +1,9 @@
 name: Keep the bot awake
 # Render's free plan puts the bot to sleep after 15 minutes without requests.
-# The bot pings itself every 10 minutes; this is a backup in case it was asleep anyway.
+# The bot pings itself every 4 minutes; this is a backup in case it was asleep anyway.
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '3-59/10 * * * *' # not at :00, when GitHub skips most runs
   workflow_dispatch:
 permissions: {}
 jobs:
